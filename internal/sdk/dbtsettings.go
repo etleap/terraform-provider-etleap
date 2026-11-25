@@ -27,9 +27,6 @@ func newDbtSettings(sdkConfig sdkConfiguration) *DbtSettings {
 
 // GetDbtSettings - Get dbt settings
 // Returns the current dbt integration configuration, including the CI behavior and environment variables.
-//
-// <!-- theme: warning -->
-// > This feature is currently in preview which means that it is subject to non-backwards-compatible and breaking changes.
 func (s *DbtSettings) GetDbtSettings(ctx context.Context, security operations.GetDbtSettingsSecurity) (*operations.GetDbtSettingsResponse, error) {
 	baseURL := utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
 	url := strings.TrimSuffix(baseURL, "/") + "/dbtSettings"
@@ -97,9 +94,6 @@ func (s *DbtSettings) GetDbtSettings(ctx context.Context, security operations.Ge
 
 // UpdateDbtSettings - Update dbt settings
 // Updates one or more fields of the dbt integration configuration. Only fields included in the request body are modified.
-//
-// <!-- theme: warning -->
-// > This feature is currently in preview which means that it is subject to non-backwards-compatible and breaking changes.
 func (s *DbtSettings) UpdateDbtSettings(ctx context.Context, request shared.DbtSettingsInput, security operations.UpdateDbtSettingsSecurity) (*operations.UpdateDbtSettingsResponse, error) {
 	baseURL := utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
 	url := strings.TrimSuffix(baseURL, "/") + "/dbtSettings"

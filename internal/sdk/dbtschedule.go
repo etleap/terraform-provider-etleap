@@ -27,9 +27,6 @@ func newDbtSchedule(sdkConfig sdkConfiguration) *DbtSchedule {
 
 // Create a dbt schedule
 // Creates a dbt schedule.
-//
-// <!-- theme: warning -->
-// > This feature is currently in preview which means that it is subject to non-backwards-compatible and breaking changes.
 func (s *DbtSchedule) Create(ctx context.Context, request *shared.DbtScheduleInput) (*operations.CreateDbtSchedulesResponse, error) {
 	baseURL := utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
 	url := strings.TrimSuffix(baseURL, "/") + "/dbtSchedules"
@@ -111,9 +108,6 @@ func (s *DbtSchedule) Create(ctx context.Context, request *shared.DbtScheduleInp
 
 // Get a dbt schedule
 // Returns the details of a dbt schedule.
-//
-// <!-- theme: warning -->
-// > This feature is currently in preview which means that it is subject to non-backwards-compatible and breaking changes.
 func (s *DbtSchedule) Get(ctx context.Context, request operations.GetDbtScheduleRequest) (*operations.GetDbtScheduleResponse, error) {
 	baseURL := utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
 	url, err := utils.GenerateURL(ctx, baseURL, "/dbtSchedules/{id}", request, nil)
@@ -186,9 +180,6 @@ func (s *DbtSchedule) Get(ctx context.Context, request operations.GetDbtSchedule
 
 // Update a dbt schedule
 // Modify an existing dbt schedule.
-//
-// <!-- theme: warning -->
-// > This feature is currently in preview which means that it is subject to non-backwards-compatible and breaking changes.
 func (s *DbtSchedule) Update(ctx context.Context, request operations.UpdateDbtScheduleRequest) (*operations.UpdateDbtScheduleResponse, error) {
 	baseURL := utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
 	url, err := utils.GenerateURL(ctx, baseURL, "/dbtSchedules/{id}", request, nil)
@@ -273,9 +264,6 @@ func (s *DbtSchedule) Update(ctx context.Context, request operations.UpdateDbtSc
 
 // Delete a dbt schedule
 // Delete a dbt schedule.
-//
-// <!-- theme: warning -->
-// > This feature is currently in preview which means that it is subject to non-backwards-compatible and breaking changes.
 func (s *DbtSchedule) Delete(ctx context.Context, request operations.DeleteDbtScheduleRequest) (*operations.DeleteDbtScheduleResponse, error) {
 	baseURL := utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
 	url, err := utils.GenerateURL(ctx, baseURL, "/dbtSchedules/{id}", request, nil)
