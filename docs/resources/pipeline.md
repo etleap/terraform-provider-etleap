@@ -583,7 +583,7 @@ Optional:
 
 Optional:
 
-- `breakdowns` (List of String) The breakdown fields. Specify `breakdowns` if and only if the entity is an Insights entity, in which case the first one must be `date_start`. See the [Facebook Documentation on Breakdowns.](https://developers.facebook.com/docs/marketing-api/insights/breakdowns/v22.0#insights-api-breakdowns). Requires replacement if changed.
+- `breakdowns` (List of String) The breakdown fields. Specify `breakdowns` if and only if the entity is an Insights entity, in which case the first one must be `date_start`. See the [Facebook Documentation on Breakdowns.](https://developers.facebook.com/docs/marketing-api/insights/breakdowns/v27.0#insights-api-breakdowns). Requires replacement if changed.
 - `connection_id` (String) The universally unique identifier for the source. Requires replacement if changed. ; Not Null
 - `entity` (String) The aggregation level of the Facebook report. Example values: [Insights by Ad, Insights by Adset, Insights by Campaign, Insights by Account]. Requires replacement if changed. ; Not Null
 - `latency_threshold` (Number) Notify if we can't extract for `x` hours. Setting it to `null` disables the notification. Defaults to `null`.

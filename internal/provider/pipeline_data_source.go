@@ -1177,7 +1177,7 @@ func (r *PipelineDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 							"breakdowns": schema.ListAttribute{
 								Computed:    true,
 								ElementType: types.StringType,
-								Description: `The breakdown fields. Specify ` + "`" + `breakdowns` + "`" + ` if and only if the entity is an Insights entity, in which case the first one must be ` + "`" + `date_start` + "`" + `. See the [Facebook Documentation on Breakdowns.](https://developers.facebook.com/docs/marketing-api/insights/breakdowns/v22.0#insights-api-breakdowns)`,
+								Description: `The breakdown fields. Specify ` + "`" + `breakdowns` + "`" + ` if and only if the entity is an Insights entity, in which case the first one must be ` + "`" + `date_start` + "`" + `. See the [Facebook Documentation on Breakdowns.](https://developers.facebook.com/docs/marketing-api/insights/breakdowns/v27.0#insights-api-breakdowns)`,
 							},
 							"connection_id": schema.StringAttribute{
 								Computed:    true,
