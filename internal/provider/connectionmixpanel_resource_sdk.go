@@ -101,13 +101,32 @@ func (r *ConnectionMIXPANELResourceModel) ToSharedConnectionMixpanelInput() *sha
 		}
 	}
 	timezone := r.Timezone.ValueString()
-	apiSecret := r.APISecret.ValueString()
+	projectID := new(int64)
+	if !r.ProjectID.IsUnknown() && !r.ProjectID.IsNull() {
+		*projectID = r.ProjectID.ValueInt64()
+	} else {
+		projectID = nil
+	}
+	serviceAccountUsername := new(string)
+	if !r.ServiceAccountUsername.IsUnknown() && !r.ServiceAccountUsername.IsNull() {
+		*serviceAccountUsername = r.ServiceAccountUsername.ValueString()
+	} else {
+		serviceAccountUsername = nil
+	}
+	serviceAccountSecret := new(string)
+	if !r.ServiceAccountSecret.IsUnknown() && !r.ServiceAccountSecret.IsNull() {
+		*serviceAccountSecret = r.ServiceAccountSecret.ValueString()
+	} else {
+		serviceAccountSecret = nil
+	}
 	out := shared.ConnectionMixpanelInput{
-		Name:           name,
-		Type:           typeVar,
-		UpdateSchedule: updateSchedule,
-		Timezone:       timezone,
-		APISecret:      apiSecret,
+		Name:                   name,
+		Type:                   typeVar,
+		UpdateSchedule:         updateSchedule,
+		Timezone:               timezone,
+		ProjectID:              projectID,
+		ServiceAccountUsername: serviceAccountUsername,
+		ServiceAccountSecret:   serviceAccountSecret,
 	}
 	return &out
 }
@@ -170,6 +189,8 @@ func (r *ConnectionMIXPANELResourceModel) RefreshFromSharedConnectionMixpanel(re
 	}
 	r.ID = types.StringValue(resp.ID)
 	r.Name = types.StringValue(resp.Name)
+	r.ProjectID = types.Int64PointerValue(resp.ProjectID)
+	r.ServiceAccountUsername = types.StringPointerValue(resp.ServiceAccountUsername)
 	r.Status = types.StringValue(string(resp.Status))
 	r.Timezone = types.StringValue(resp.Timezone)
 	r.Type = types.StringValue(string(resp.Type))
@@ -325,19 +346,33 @@ func (r *ConnectionMIXPANELResourceModel) ToSharedConnectionMixpanelUpdate() *sh
 	} else {
 		timezone = nil
 	}
-	apiSecret := new(string)
-	if !r.APISecret.IsUnknown() && !r.APISecret.IsNull() {
-		*apiSecret = r.APISecret.ValueString()
+	projectID := new(int64)
+	if !r.ProjectID.IsUnknown() && !r.ProjectID.IsNull() {
+		*projectID = r.ProjectID.ValueInt64()
 	} else {
-		apiSecret = nil
+		projectID = nil
+	}
+	serviceAccountUsername := new(string)
+	if !r.ServiceAccountUsername.IsUnknown() && !r.ServiceAccountUsername.IsNull() {
+		*serviceAccountUsername = r.ServiceAccountUsername.ValueString()
+	} else {
+		serviceAccountUsername = nil
+	}
+	serviceAccountSecret := new(string)
+	if !r.ServiceAccountSecret.IsUnknown() && !r.ServiceAccountSecret.IsNull() {
+		*serviceAccountSecret = r.ServiceAccountSecret.ValueString()
+	} else {
+		serviceAccountSecret = nil
 	}
 	out := shared.ConnectionMixpanelUpdate{
-		Name:           name,
-		Type:           typeVar,
-		Active:         active,
-		UpdateSchedule: updateSchedule,
-		Timezone:       timezone,
-		APISecret:      apiSecret,
+		Name:                   name,
+		Type:                   typeVar,
+		Active:                 active,
+		UpdateSchedule:         updateSchedule,
+		Timezone:               timezone,
+		ProjectID:              projectID,
+		ServiceAccountUsername: serviceAccountUsername,
+		ServiceAccountSecret:   serviceAccountSecret,
 	}
 	return &out
 }

@@ -14,7 +14,7 @@ ConnectionINCREASE DataSource
 
 ```terraform
 data "etleap_connection_increase" "my_connectionincrease" {
-  id = "f4c621b0-2a88-41cc-bd9f-5f04b497d346"
+  id = "a881cc3d-9f5f-404b-897d-346fb604ed0d"
 }
 ```
 

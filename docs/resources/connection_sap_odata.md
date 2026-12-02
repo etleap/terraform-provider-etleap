@@ -16,10 +16,10 @@ ConnectionSAPODATA Resource
 resource "etleap_connection_sap_odata" "my_connectionsap_odata" {
   deletion_of_export_products = false
   domain                      = "...my_domain..."
-  name                        = "Mrs. Francis Thompson"
+  name                        = "Leticia Daugherty"
   password                    = "...my_password..."
   type                        = "SAP_ODATA"
-  username                    = "Kevon57"
+  username                    = "Vidal.Schaden89"
 }
 ```
 

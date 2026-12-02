@@ -14,7 +14,7 @@ ConnectionREDSHIFTSHARDED DataSource
 
 ```terraform
 data "etleap_connection_redshift_sharded" "my_connectionredshift_sharded" {
-  id = "cd33c771-43d4-4b5f-a2c9-131e3bff7395"
+  id = "3d4b5f22-c913-41e3-bff7-395bc9773788"
 }
 ```
 

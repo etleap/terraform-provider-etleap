@@ -14,7 +14,7 @@ ConnectionOUTLOOK DataSource
 
 ```terraform
 data "etleap_connection_outlook" "my_connectionoutlook" {
-  id = "b056ee63-ca81-4c6a-a600-8df1e39ec296"
+  id = "a81c6a66-008d-4f1e-b9ec-2967e50f3cf8"
 }
 ```
 

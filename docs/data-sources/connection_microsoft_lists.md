@@ -14,7 +14,7 @@ ConnectionMICROSOFTLISTS DataSource
 
 ```terraform
 data "etleap_connection_microsoft_lists" "my_connectionmicrosoft_lists" {
-  id = "d1a56fc2-1269-4036-8a0d-2b2b31caff94"
+  id = "2690368a-0d2b-42b3-9caf-f9493c4b6888"
 }
 ```
 

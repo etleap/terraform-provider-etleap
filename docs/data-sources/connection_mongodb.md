@@ -14,7 +14,7 @@ ConnectionMONGODB DataSource
 
 ```terraform
 data "etleap_connection_mongodb" "my_connectionmongodb" {
-  id = "bc590a20-ecd6-40eb-aff3-abf5fceaabb3"
+  id = "cd60ebaf-f3ab-4f5f-8eaa-bb365c600d89"
 }
 ```
 

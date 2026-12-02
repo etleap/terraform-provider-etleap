@@ -14,7 +14,7 @@ ConnectionDAYFORCE DataSource
 
 ```terraform
 data "etleap_connection_dayforce" "my_connectiondayforce" {
-  id = "9dba6b98-81a6-4b52-81c9-34d25038b640"
+  id = "1a6b52c1-c934-4d25-838b-640476484eea"
 }
 ```
 

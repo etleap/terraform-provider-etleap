@@ -14,7 +14,7 @@ ConnectionJIRACLOUD DataSource
 
 ```terraform
 data "etleap_connection_jira_cloud" "my_connectionjira_cloud" {
-  id = "7aa6610f-b19a-4f73-a3aa-22dd3c2cc29d"
+  id = "19af73e3-aa22-4dd3-82cc-29d5c43402a6"
 }
 ```
 

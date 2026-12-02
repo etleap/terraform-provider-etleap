@@ -14,7 +14,7 @@ ConnectionSALESFORCEMARKETINGCLOUD DataSource
 
 ```terraform
 data "etleap_connection_salesforce_marketing_cloud" "my_connectionsalesforce_marketing_cloud" {
-  id = "afda5623-137d-4108-9e78-5064975d0e68"
+  id = "37d1085e-7850-4649-b5d0-e682d36590d8"
 }
 ```
 

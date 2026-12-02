@@ -14,7 +14,7 @@ ConnectionELASTICSEARCH DataSource
 
 ```terraform
 data "etleap_connection_elasticsearch" "my_connectionelasticsearch" {
-  id = "bfba9da3-ac72-4a69-8985-c24c74d03f5d"
+  id = "c72a6989-85c2-44c7-8d03-f5dc7ff873bc"
 }
 ```
 

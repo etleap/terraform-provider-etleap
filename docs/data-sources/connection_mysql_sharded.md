@@ -14,7 +14,7 @@ ConnectionMYSQLSHARDED DataSource
 
 ```terraform
 data "etleap_connection_mysql_sharded" "my_connectionmysql_sharded" {
-  id = "12a39645-e03c-4b67-9cc7-2f29566e6375"
+  id = "03cb67dc-c72f-4295-a6e6-375518c08e44"
 }
 ```
 

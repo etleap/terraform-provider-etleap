@@ -1,3 +1,3 @@
 data "etleap_connection_sqs" "my_connectionsqs" {
-  id = "da561486-379f-4cbe-b940-b5f3e9f554f9"
+  id = "79fcbe39-40b5-4f3e-9f55-4f956de30d15"
 }

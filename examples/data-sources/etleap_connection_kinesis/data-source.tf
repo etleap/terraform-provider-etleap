@@ -1,3 +1,3 @@
 data "etleap_connection_kinesis" "my_connectionkinesis" {
-  id = "376aba5a-dde6-44c5-964a-562100fdeba5"
+  id = "de64c5d6-4a56-4210-8fde-ba531f4b1e1b"
 }

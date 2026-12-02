@@ -1,3 +1,3 @@
 data "etleap_connection_s3_input" "my_connections3_input" {
-  id = "5dabfed9-a376-43db-84da-80b4095e9c8b"
+  id = "3763db04-da80-4b40-95e9-c8be602902be"
 }

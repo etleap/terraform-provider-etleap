@@ -14,7 +14,7 @@ ConnectionREDSHIFT DataSource
 
 ```terraform
 data "etleap_connection_redshift" "my_connectionredshift" {
-  id = "1c6eca25-be7a-4bde-af93-349acd5013e0"
+  id = "e7abdeef-9334-49ac-9501-3e0cd33c7714"
 }
 ```
 

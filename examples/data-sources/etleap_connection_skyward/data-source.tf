@@ -1,3 +1,3 @@
 data "etleap_connection_skyward" "my_connectionskyward" {
-  id = "624c5ce2-21b6-4953-a511-b1f060b1a7d9"
+  id = "1b695365-11b1-4f06-8b1a-7d9be0d05953"
 }

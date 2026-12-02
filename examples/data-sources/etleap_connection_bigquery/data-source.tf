@@ -1,3 +1,3 @@
 data "etleap_connection_bigquery" "my_connectionbigquery" {
-  id = "25f3719b-9386-4785-b0be-613b6b8b9509"
+  id = "386785f0-be61-43b6-b8b9-509980b3b36e"
 }

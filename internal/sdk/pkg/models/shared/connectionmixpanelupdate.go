@@ -508,8 +508,12 @@ type ConnectionMixpanelUpdate struct {
 	UpdateSchedule *ConnectionMixpanelUpdateUpdateScheduleTypes `json:"updateSchedule,omitempty"`
 	// Mixpanel project timezone. Default: 'US/Pacific'
 	Timezone *string `json:"timezone,omitempty"`
-	// 'API Secret' under Mixpanel 'Project Settings'
-	APISecret *string `json:"apiSecret,omitempty"`
+	// 'Project ID' under Mixpanel 'Project Settings'
+	ProjectID *int64 `json:"projectId,omitempty"`
+	// Username of a Mixpanel service account with access to the project
+	ServiceAccountUsername *string `json:"serviceAccountUsername,omitempty"`
+	// Secret of the Mixpanel service account
+	ServiceAccountSecret *string `json:"serviceAccountSecret,omitempty"`
 }
 
 func (o *ConnectionMixpanelUpdate) GetName() *string {
@@ -589,9 +593,23 @@ func (o *ConnectionMixpanelUpdate) GetTimezone() *string {
 	return o.Timezone
 }
 
-func (o *ConnectionMixpanelUpdate) GetAPISecret() *string {
+func (o *ConnectionMixpanelUpdate) GetProjectID() *int64 {
 	if o == nil {
 		return nil
 	}
-	return o.APISecret
+	return o.ProjectID
+}
+
+func (o *ConnectionMixpanelUpdate) GetServiceAccountUsername() *string {
+	if o == nil {
+		return nil
+	}
+	return o.ServiceAccountUsername
+}
+
+func (o *ConnectionMixpanelUpdate) GetServiceAccountSecret() *string {
+	if o == nil {
+		return nil
+	}
+	return o.ServiceAccountSecret
 }

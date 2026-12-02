@@ -42,12 +42,14 @@ type ConnectionMIXPANELResource struct {
 // ConnectionMIXPANELResourceModel describes the resource data model.
 type ConnectionMIXPANELResourceModel struct {
 	Active                   types.Bool              `tfsdk:"active"`
-	APISecret                types.String            `tfsdk:"api_secret"`
 	CreateDate               types.String            `tfsdk:"create_date"`
 	DefaultUpdateSchedule    []DefaultUpdateSchedule `tfsdk:"default_update_schedule"`
 	DeletionOfExportProducts types.Bool              `tfsdk:"deletion_of_export_products"`
 	ID                       types.String            `tfsdk:"id"`
 	Name                     types.String            `tfsdk:"name"`
+	ProjectID                types.Int64             `tfsdk:"project_id"`
+	ServiceAccountSecret     types.String            `tfsdk:"service_account_secret"`
+	ServiceAccountUsername   types.String            `tfsdk:"service_account_username"`
 	Status                   types.String            `tfsdk:"status"`
 	Timezone                 types.String            `tfsdk:"timezone"`
 	Type                     types.String            `tfsdk:"type"`
@@ -69,10 +71,6 @@ func (r *ConnectionMIXPANELResource) Schema(ctx context.Context, req resource.Sc
 					speakeasy_boolplanmodifier.SuppressDiff(speakeasy_boolplanmodifier.ExplicitSuppress),
 				},
 				Description: `Whether this connection has been marked as active.`,
-			},
-			"api_secret": schema.StringAttribute{
-				Required:    true,
-				Description: `'API Secret' under Mixpanel 'Project Settings'`,
 			},
 			"create_date": schema.StringAttribute{
 				Computed: true,
@@ -307,6 +305,26 @@ func (r *ConnectionMIXPANELResource) Schema(ctx context.Context, req resource.Sc
 				},
 				Required:    true,
 				Description: `The unique name of this connection.`,
+			},
+			"project_id": schema.Int64Attribute{
+				Computed: true,
+				PlanModifiers: []planmodifier.Int64{
+					speakeasy_int64planmodifier.SuppressDiff(speakeasy_int64planmodifier.ExplicitSuppress),
+				},
+				Optional:    true,
+				Description: `'Project ID' under Mixpanel 'Project Settings'`,
+			},
+			"service_account_secret": schema.StringAttribute{
+				Optional:    true,
+				Description: `Secret of the Mixpanel service account`,
+			},
+			"service_account_username": schema.StringAttribute{
+				Computed: true,
+				PlanModifiers: []planmodifier.String{
+					speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+				},
+				Optional:    true,
+				Description: `Username of a Mixpanel service account with access to the project`,
 			},
 			"status": schema.StringAttribute{
 				Computed: true,

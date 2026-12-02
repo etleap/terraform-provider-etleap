@@ -14,7 +14,7 @@ ConnectionSTRIPE DataSource
 
 ```terraform
 data "etleap_connection_stripe" "my_connectionstripe" {
-  id = "135592d1-767d-4266-9f72-cefba7dd008a"
+  id = "67d266df-72ce-4fba-bdd0-08a6f124efb7"
 }
 ```
 

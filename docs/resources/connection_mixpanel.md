@@ -14,9 +14,11 @@ ConnectionMIXPANEL Resource
 
 ```terraform
 resource "etleap_connection_mixpanel" "my_connectionmixpanel" {
-  api_secret                  = "...my_api_secret..."
   deletion_of_export_products = true
   name                        = "Ms. Devin Beahan"
+  project_id                  = 8
+  service_account_secret      = "...my_service_account_secret..."
+  service_account_username    = "...my_service_account_username..."
   timezone                    = "...my_timezone..."
   type                        = "MIXPANEL"
 }
@@ -27,7 +29,6 @@ resource "etleap_connection_mixpanel" "my_connectionmixpanel" {
 
 ### Required
 
-- `api_secret` (String) 'API Secret' under Mixpanel 'Project Settings'
 - `name` (String) The unique name of this connection.
 - `timezone` (String) Mixpanel project timezone. Default: 'US/Pacific'
 - `type` (String) must be one of ["MIXPANEL"]
@@ -35,6 +36,9 @@ resource "etleap_connection_mixpanel" "my_connectionmixpanel" {
 ### Optional
 
 - `deletion_of_export_products` (Boolean) Applicable for REDSHIFT and SNOWFLAKE connections only in the case when there are pipelines that use this connection as a destination, and these pipelines have been migrated to use a different destination. Specifies whether any tables created by these pipelines in this destination should be deleted. Defaults to `false`. Default: false
+- `project_id` (Number) 'Project ID' under Mixpanel 'Project Settings'
+- `service_account_secret` (String) Secret of the Mixpanel service account
+- `service_account_username` (String) Username of a Mixpanel service account with access to the project
 - `update_schedule` (Attributes) The update schedule defined at the connection level is used as the default for all pipelines ingesting from this source connection, unless overriden for a pipeline. If undefined, the `defaultUpdateSchedule` is used instead. (see [below for nested schema](#nestedatt--update_schedule))
 
 ### Read-Only

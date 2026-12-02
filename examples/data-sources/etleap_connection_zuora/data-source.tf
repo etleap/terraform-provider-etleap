@@ -1,3 +1,3 @@
 data "etleap_connection_zuora" "my_connectionzuora" {
-  id = "36028594-d11b-4a5d-bb36-23df61252e3e"
+  id = "11ba5dbb-3623-4df6-9252-e3eb440cdcfb"
 }

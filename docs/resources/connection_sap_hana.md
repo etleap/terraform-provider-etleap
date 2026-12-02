@@ -14,16 +14,16 @@ ConnectionSAPHANA Resource
 
 ```terraform
 resource "etleap_connection_sap_hana" "my_connectionsap_hana" {
-  address                     = "346 Bins Hills"
-  cdc_enabled                 = true
+  address                     = "57823 Koss Road"
+  cdc_enabled                 = false
   database                    = "...my_database..."
   deletion_of_export_products = false
-  name                        = "Dianne Rolfson"
+  name                        = "Miss Ross O'Kon"
   password                    = "...my_password..."
-  port                        = 4
+  port                        = 7
   schema                      = "...my_schema..."
   type                        = "SAP_HANA"
-  username                    = "Kamron.Koss64"
+  username                    = "Sylvan67"
 }
 ```
 

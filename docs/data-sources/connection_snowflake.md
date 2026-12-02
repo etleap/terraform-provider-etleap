@@ -14,7 +14,7 @@ ConnectionSNOWFLAKE DataSource
 
 ```terraform
 data "etleap_connection_snowflake" "my_connectionsnowflake" {
-  id = "8969c976-ff48-4bc3-b3b0-1c1401c74ab2"
+  id = "f48bc3b3-b01c-4140-9c74-ab26cae8ba67"
 }
 ```
 

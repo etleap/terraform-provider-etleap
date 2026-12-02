@@ -14,7 +14,7 @@ ConnectionSALESFORCE DataSource
 
 ```terraform
 data "etleap_connection_salesforce" "my_connectionsalesforce" {
-  id = "e602902b-e873-4853-b11b-9d2c570b10ed"
+  id = "873853f1-1b9d-42c5-b0b1-0edafda56231"
 }
 ```
 

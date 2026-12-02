@@ -14,7 +14,7 @@ ConnectionFRESHCALLER DataSource
 
 ```terraform
 data "etleap_connection_freshcaller" "my_connectionfreshcaller" {
-  id = "adcd9e9a-c256-4337-82c4-cbd99988ace5"
+  id = "256337c2-c4cb-4d99-988a-ce51fe0f19d1"
 }
 ```
 

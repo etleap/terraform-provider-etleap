@@ -1,3 +1,3 @@
 data "etleap_connection_salesloft" "my_connectionsalesloft" {
-  id = "2d36590d-8422-4806-a542-855c71c1ec7a"
+  id = "422806e5-4285-45c7-9c1e-c7a013daba5c"
 }

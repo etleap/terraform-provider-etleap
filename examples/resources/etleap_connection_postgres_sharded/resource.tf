@@ -1,25 +1,25 @@
 resource "etleap_connection_postgres_sharded" "my_connectionpostgres_sharded" {
   auto_replicate              = "...my_auto_replicate..."
   cdc_address                 = "...my_cdc_address..."
-  cdc_enabled                 = false
-  cdc_port                    = 2
-  deletion_of_export_products = true
+  cdc_enabled                 = true
+  cdc_port                    = 0
+  deletion_of_export_products = false
   fetch_lobs_for_updated_rows = false
-  name                        = "Dr. Loren Abernathy III"
+  name                        = "Howard Wilkinson V"
   schema                      = "...my_schema..."
   shards = [
     {
-      address  = "7198 Kelsi Unions"
+      address  = "572 Mayert Wells"
       database = "...my_database..."
       password = "...my_password..."
-      port     = 5
+      port     = 6
       shard_id = "...my_shard_id..."
       ssh_config = {
-        address  = "275 MacGyver Fall"
-        port     = 10
-        username = "Destiney.Volkman"
+        address  = "92944 Ziemann Crest"
+        port     = 9
+        username = "Maynard49"
       }
-      username = "Johnny82"
+      username = "Desiree.Farrell"
     },
   ]
   type = "POSTGRES_SHARDED"

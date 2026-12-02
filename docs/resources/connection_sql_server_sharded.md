@@ -16,23 +16,23 @@ ConnectionSQLSERVERSHARDED Resource
 resource "etleap_connection_sql_server_sharded" "my_connectionsql_server_sharded" {
   cdc_address                 = "...my_cdc_address..."
   cdc_enabled                 = false
-  cdc_port                    = 2
+  cdc_port                    = 1
   deletion_of_export_products = true
-  name                        = "Dixie Bashirian"
+  name                        = "June Doyle"
   schema                      = "...my_schema..."
   shards = [
     {
-      address  = "6017 Bertha Haven"
+      address  = "927 Hammes Key"
       database = "...my_database..."
       password = "...my_password..."
-      port     = 3
+      port     = 8
       shard_id = "...my_shard_id..."
       ssh_config = {
-        address  = "95892 Witting Gateway"
-        port     = 4
-        username = "Monty_Wolff"
+        address  = "697 Hertha Flats"
+        port     = 6
+        username = "Glen_Senger2"
       }
-      username = "Ocie.Bailey"
+      username = "Reginald.Hand86"
     },
   ]
   type = "SQL_SERVER_SHARDED"

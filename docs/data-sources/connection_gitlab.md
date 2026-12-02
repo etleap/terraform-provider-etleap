@@ -14,7 +14,7 @@ ConnectionGITLAB DataSource
 
 ```terraform
 data "etleap_connection_gitlab" "my_connectiongitlab" {
-  id = "83fbbf70-3dc3-4578-9c60-6ba345d7e4d2"
+  id = "dc35781c-606b-4a34-9d7e-4d22d94d7773"
 }
 ```
 

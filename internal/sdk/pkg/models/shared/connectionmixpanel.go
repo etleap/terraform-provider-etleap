@@ -622,6 +622,10 @@ type ConnectionMixpanel struct {
 	DefaultUpdateSchedule []ConnectionMixpanelDefaultUpdateSchedule `json:"defaultUpdateSchedule"`
 	// Mixpanel project timezone. Default: 'US/Pacific'
 	Timezone string `json:"timezone"`
+	// 'Project ID' under Mixpanel 'Project Settings'
+	ProjectID *int64 `json:"projectId,omitempty"`
+	// Username of a Mixpanel service account with access to the project
+	ServiceAccountUsername *string `json:"serviceAccountUsername,omitempty"`
 }
 
 func (c ConnectionMixpanel) MarshalJSON() ([]byte, error) {
@@ -740,6 +744,20 @@ func (o *ConnectionMixpanel) GetTimezone() string {
 	return o.Timezone
 }
 
+func (o *ConnectionMixpanel) GetProjectID() *int64 {
+	if o == nil {
+		return nil
+	}
+	return o.ProjectID
+}
+
+func (o *ConnectionMixpanel) GetServiceAccountUsername() *string {
+	if o == nil {
+		return nil
+	}
+	return o.ServiceAccountUsername
+}
+
 type ConnectionMixpanelInput struct {
 	// The unique name of this connection.
 	Name string                 `json:"name"`
@@ -748,8 +766,12 @@ type ConnectionMixpanelInput struct {
 	UpdateSchedule *ConnectionMixpanelUpdateScheduleTypes `json:"updateSchedule,omitempty"`
 	// Mixpanel project timezone. Default: 'US/Pacific'
 	Timezone string `json:"timezone"`
-	// 'API Secret' under Mixpanel 'Project Settings'
-	APISecret string `json:"apiSecret"`
+	// 'Project ID' under Mixpanel 'Project Settings'
+	ProjectID *int64 `json:"projectId,omitempty"`
+	// Username of a Mixpanel service account with access to the project
+	ServiceAccountUsername *string `json:"serviceAccountUsername,omitempty"`
+	// Secret of the Mixpanel service account
+	ServiceAccountSecret *string `json:"serviceAccountSecret,omitempty"`
 }
 
 func (o *ConnectionMixpanelInput) GetName() string {
@@ -822,9 +844,23 @@ func (o *ConnectionMixpanelInput) GetTimezone() string {
 	return o.Timezone
 }
 
-func (o *ConnectionMixpanelInput) GetAPISecret() string {
+func (o *ConnectionMixpanelInput) GetProjectID() *int64 {
 	if o == nil {
-		return ""
+		return nil
 	}
-	return o.APISecret
+	return o.ProjectID
+}
+
+func (o *ConnectionMixpanelInput) GetServiceAccountUsername() *string {
+	if o == nil {
+		return nil
+	}
+	return o.ServiceAccountUsername
+}
+
+func (o *ConnectionMixpanelInput) GetServiceAccountSecret() *string {
+	if o == nil {
+		return nil
+	}
+	return o.ServiceAccountSecret
 }

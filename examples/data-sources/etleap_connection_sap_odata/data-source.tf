@@ -1,3 +1,3 @@
 data "etleap_connection_sap_odata" "my_connectionsap_odata" {
-  id = "bb0c476e-aeba-4204-8089-401208f3f11c"
+  id = "eba20400-8940-4120-8f3f-11cffc92ab87"
 }

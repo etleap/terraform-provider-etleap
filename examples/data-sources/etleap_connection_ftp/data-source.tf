@@ -1,3 +1,3 @@
 data "etleap_connection_ftp" "my_connectionftp" {
-  id = "beb08764-d4ce-4fe7-8231-dce7ef02af67"
+  id = "4cefe742-31dc-4e7e-b02a-f672b5e40d25"
 }

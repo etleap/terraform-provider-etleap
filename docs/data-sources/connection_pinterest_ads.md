@@ -14,7 +14,7 @@ ConnectionPINTERESTADS DataSource
 
 ```terraform
 data "etleap_connection_pinterest_ads" "my_connectionpinterest_ads" {
-  id = "af3c8533-d610-45cd-a6bf-e854e4c41fe2"
+  id = "6105cd66-bfe8-454e-8c41-fe244f8a0be6"
 }
 ```
 

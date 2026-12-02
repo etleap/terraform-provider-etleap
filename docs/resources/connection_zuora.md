@@ -19,7 +19,7 @@ resource "etleap_connection_zuora" "my_connectionzuora" {
   deletion_of_export_products = false
   endpoint                    = "...my_endpoint..."
   endpoint_hostname           = "...my_endpoint_hostname..."
-  name                        = "Elsie Gutmann"
+  name                        = "Josefina Sawayn"
   sandbox                     = false
   type                        = "ZUORA"
 }

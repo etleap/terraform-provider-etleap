@@ -14,7 +14,7 @@ ConnectionEGNYTE DataSource
 
 ```terraform
 data "etleap_connection_egnyte" "my_connectionegnyte" {
-  id = "3e204d5a-fe1a-4d08-8b03-e516169f5fef"
+  id = "e1ad084b-03e5-4161-a9f5-fefbfba9da3a"
 }
 ```
 

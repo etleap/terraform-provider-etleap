@@ -18,10 +18,10 @@ resource "etleap_connection_user_defined_api" "my_connectionuser_defined_api" {
     basic = {
       password = "...my_password..."
       type     = "BASIC"
-      username = "Enid90"
+      username = "Solon48"
     }
   }
-  deletion_of_export_products = false
+  deletion_of_export_products = true
   entities = [
     {
       api_url = "...my_api_url..."
@@ -35,10 +35,10 @@ resource "etleap_connection_user_defined_api" "my_connectionuser_defined_api" {
           value = "...my_value..."
         },
       ]
-      id = "140589e4-4781-4ce6-af64-35f4c67e8951"
+      id = "1ce6ef64-35f4-4c67-a895-185d4b101a07"
       paging_strategy = {
         cursor_uri = {
-          max_page_size        = 5
+          max_page_size        = 4
           page_size_field_name = "...my_page_size_field_name..."
           path_to_cursor       = "...my_path_to_cursor..."
           type                 = "CURSOR_URI"
@@ -60,7 +60,7 @@ resource "etleap_connection_user_defined_api" "my_connectionuser_defined_api" {
       }
     },
   ]
-  name = "Lora Greenholt Jr."
+  name = "Irene Quitzon"
   type = "USER_DEFINED_API"
 }
 ```

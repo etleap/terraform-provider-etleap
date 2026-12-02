@@ -14,7 +14,7 @@ ConnectionMIXPANEL DataSource
 
 ```terraform
 data "etleap_connection_mixpanel" "my_connectionmixpanel" {
-  id = "93c4b688-8cb8-4d8c-a883-2530ffd2dfe0"
+  id = "cb8d8c28-8325-430f-bd2d-fe0bc590a20e"
 }
 ```
 
@@ -28,6 +28,8 @@ data "etleap_connection_mixpanel" "my_connectionmixpanel" {
 - `default_update_schedule` (Attributes List) When an update schedule is not defined for a connection, the default schedule is used. The default defined individually per `pipelineMode` and may be subject to change. (see [below for nested schema](#nestedatt--default_update_schedule))
 - `id` (String) The ID of this resource.
 - `name` (String) The unique name of this connection.
+- `project_id` (Number) 'Project ID' under Mixpanel 'Project Settings'
+- `service_account_username` (String) Username of a Mixpanel service account with access to the project
 - `status` (String) The current status of the connection. must be one of ["UNKNOWN", "UP", "DOWN", "RESIZE", "MAINTENANCE", "QUOTA", "CREATING"]
 - `timezone` (String) Mixpanel project timezone. Default: 'US/Pacific'
 - `type` (String) must be one of ["MIXPANEL"]

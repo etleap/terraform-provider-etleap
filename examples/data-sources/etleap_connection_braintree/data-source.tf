@@ -1,3 +1,3 @@
 data "etleap_connection_braintree" "my_connectionbraintree" {
-  id = "bebf5894-581a-4594-8e1c-8a39c4c5cef6"
+  id = "81a5948e-1c8a-439c-8c5c-ef6b7ff3f734"
 }

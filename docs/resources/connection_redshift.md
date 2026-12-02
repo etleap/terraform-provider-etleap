@@ -14,18 +14,18 @@ ConnectionREDSHIFT Resource
 
 ```terraform
 resource "etleap_connection_redshift" "my_connectionredshift" {
-  address                       = "06310 Bartell Key"
+  address                       = "802 Fern Hills"
   database                      = "...my_database..."
-  deletion_of_export_products   = false
+  deletion_of_export_products   = true
   dynamic_varchar_width_enabled = true
-  name                          = "Joseph Fisher"
+  name                          = "Ted McKenzie"
   password                      = "...my_password..."
-  port                          = 4
-  query_tags_enabled            = true
+  port                          = 0
+  query_tags_enabled            = false
   schema                        = "...my_schema..."
-  source_only                   = true
+  source_only                   = false
   type                          = "REDSHIFT"
-  username                      = "Virginia_Kris"
+  username                      = "Alyce.Anderson97"
 }
 ```
 

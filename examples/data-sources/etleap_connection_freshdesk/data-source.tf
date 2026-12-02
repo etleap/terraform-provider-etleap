@@ -1,3 +1,3 @@
 data "etleap_connection_freshdesk" "my_connectionfreshdesk" {
-  id = "f803e49f-3cbe-4343-ad88-9ee09ea50981"
+  id = "cbe343ad-889e-4e09-aa50-9815a625cc82"
 }

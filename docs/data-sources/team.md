@@ -14,7 +14,7 @@ Team DataSource
 
 ```terraform
 data "etleap_team" "my_team" {
-  id = "759cf6b2-e9fb-401d-b5ec-d89d1ec88dc2"
+  id = "9fb01d35-ecd8-49d1-ac88-dc208b799ae3"
 }
 ```
 

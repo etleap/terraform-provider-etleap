@@ -14,7 +14,7 @@ ConnectionREDDITADS DataSource
 
 ```terraform
 data "etleap_connection_reddit_ads" "my_connectionreddit_ads" {
-  id = "b16a3468-7ced-405f-abab-d6292eb3c161"
+  id = "ced05f2b-abd6-4292-ab3c-1611c6eca25b"
 }
 ```
 

@@ -17,16 +17,16 @@ resource "etleap_connection_mongodb" "my_connectionmongodb" {
   auth_database_name          = "...my_auth_database_name..."
   database_name               = "...my_database_name..."
   deletion_of_export_products = true
-  name                        = "Betty Johnson"
+  name                        = "Ella Schowalter"
   password                    = "...my_password..."
   replica_set = [
     {
-      address = "1575 Geoffrey Corners"
-      port    = 2
+      address = "57523 Daisha Parks"
+      port    = 5
     },
   ]
   type     = "MONGODB"
-  username = "Leann35"
+  username = "Dora67"
   use_ssl  = false
 }
 ```

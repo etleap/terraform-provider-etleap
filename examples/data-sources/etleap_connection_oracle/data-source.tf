@@ -1,3 +1,3 @@
 data "etleap_connection_oracle" "my_connectionoracle" {
-  id = "b478bcca-ef2d-4b02-95f3-246d7bc4ff47"
+  id = "f2db02d5-f324-46d7-bc4f-f471c63a432a"
 }

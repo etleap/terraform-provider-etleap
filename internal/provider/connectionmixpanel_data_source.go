@@ -28,15 +28,17 @@ type ConnectionMIXPANELDataSource struct {
 
 // ConnectionMIXPANELDataSourceModel describes the data model.
 type ConnectionMIXPANELDataSourceModel struct {
-	Active                types.Bool              `tfsdk:"active"`
-	CreateDate            types.String            `tfsdk:"create_date"`
-	DefaultUpdateSchedule []DefaultUpdateSchedule `tfsdk:"default_update_schedule"`
-	ID                    types.String            `tfsdk:"id"`
-	Name                  types.String            `tfsdk:"name"`
-	Status                types.String            `tfsdk:"status"`
-	Timezone              types.String            `tfsdk:"timezone"`
-	Type                  types.String            `tfsdk:"type"`
-	UpdateSchedule        *UpdateScheduleTypes    `tfsdk:"update_schedule"`
+	Active                 types.Bool              `tfsdk:"active"`
+	CreateDate             types.String            `tfsdk:"create_date"`
+	DefaultUpdateSchedule  []DefaultUpdateSchedule `tfsdk:"default_update_schedule"`
+	ID                     types.String            `tfsdk:"id"`
+	Name                   types.String            `tfsdk:"name"`
+	ProjectID              types.Int64             `tfsdk:"project_id"`
+	ServiceAccountUsername types.String            `tfsdk:"service_account_username"`
+	Status                 types.String            `tfsdk:"status"`
+	Timezone               types.String            `tfsdk:"timezone"`
+	Type                   types.String            `tfsdk:"type"`
+	UpdateSchedule         *UpdateScheduleTypes    `tfsdk:"update_schedule"`
 }
 
 // Metadata returns the data source type name.
@@ -161,6 +163,14 @@ func (r *ConnectionMIXPANELDataSource) Schema(ctx context.Context, req datasourc
 			"name": schema.StringAttribute{
 				Computed:    true,
 				Description: `The unique name of this connection.`,
+			},
+			"project_id": schema.Int64Attribute{
+				Computed:    true,
+				Description: `'Project ID' under Mixpanel 'Project Settings'`,
+			},
+			"service_account_username": schema.StringAttribute{
+				Computed:    true,
+				Description: `Username of a Mixpanel service account with access to the project`,
 			},
 			"status": schema.StringAttribute{
 				Computed:    true,

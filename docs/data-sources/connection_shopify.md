@@ -14,7 +14,7 @@ ConnectionSHOPIFY DataSource
 
 ```terraform
 data "etleap_connection_shopify" "my_connectionshopify" {
-  id = "8efaa31b-c1c4-436b-9a43-f3b291456421"
+  id = "1c436b9a-43f3-4b29-9456-421624c5ce22"
 }
 ```
 

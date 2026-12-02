@@ -14,7 +14,7 @@ ConnectionOUTREACH DataSource
 
 ```terraform
 data "etleap_connection_outreach" "my_connectionoutreach" {
-  id = "7e50f3cf-8af6-487b-adf9-3c480e1175d4"
+  id = "af687b2d-f93c-4480-a117-5d4af3c8533d"
 }
 ```
 

@@ -1,3 +1,3 @@
 data "etleap_connection_iceberg" "my_connectioniceberg" {
-  id = "2ed57699-395f-4387-9796-57628f32518d"
+  id = "95f38717-9657-4628-b325-18da4465a2cc"
 }

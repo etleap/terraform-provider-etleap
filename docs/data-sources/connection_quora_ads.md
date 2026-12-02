@@ -14,7 +14,7 @@ ConnectionQUORAADS DataSource
 
 ```terraform
 data "etleap_connection_quora_ads" "my_connectionquora_ads" {
-  id = "fac97692-965c-4a06-bf78-202f5539e424"
+  id = "65ca06ff-7820-42f5-939e-42482ec04831"
 }
 ```
 

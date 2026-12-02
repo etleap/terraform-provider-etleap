@@ -16,21 +16,21 @@ ConnectionSAPHANASHARDED Resource
 resource "etleap_connection_sap_hana_sharded" "my_connectionsap_hana_sharded" {
   cdc_enabled                 = false
   deletion_of_export_products = false
-  name                        = "Peter Mraz"
+  name                        = "Craig Ondricka"
   schema                      = "...my_schema..."
   shards = [
     {
-      address  = "126 Renner Motorway"
+      address  = "9807 Josiane Knoll"
       database = "...my_database..."
       password = "...my_password..."
-      port     = 1
+      port     = 10
       shard_id = "...my_shard_id..."
       ssh_config = {
-        address  = "1539 Beer Shoals"
-        port     = 2
-        username = "Josiane.Kessler74"
+        address  = "72088 Daugherty Cove"
+        port     = 8
+        username = "Shaniya97"
       }
-      username = "Corbin_Bergnaum59"
+      username = "Kevon57"
     },
   ]
   type = "SAP_HANA_SHARDED"

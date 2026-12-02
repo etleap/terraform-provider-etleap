@@ -14,7 +14,7 @@ ConnectionDELTALAKE DataSource
 
 ```terraform
 data "etleap_connection_delta_lake" "my_connectiondelta_lake" {
-  id = "3dd6c13d-19c3-4371-b96f-9ea63f8e7f6d"
+  id = "9c337139-6f9e-4a63-b8e7-f6d3e204d5af"
 }
 ```
 

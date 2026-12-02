@@ -1,3 +1,3 @@
 data "etleap_connection_zendesk" "my_connectionzendesk" {
-  id = "ae1e3ec7-abc9-4741-81ea-555c7d227e92"
+  id = "bc974181-ea55-45c7-9227-e9263db55fd0"
 }

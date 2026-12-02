@@ -66,6 +66,8 @@ func (r *ConnectionMIXPANELDataSourceModel) RefreshFromSharedConnectionMixpanel(
 	}
 	r.ID = types.StringValue(resp.ID)
 	r.Name = types.StringValue(resp.Name)
+	r.ProjectID = types.Int64PointerValue(resp.ProjectID)
+	r.ServiceAccountUsername = types.StringPointerValue(resp.ServiceAccountUsername)
 	r.Status = types.StringValue(string(resp.Status))
 	r.Timezone = types.StringValue(resp.Timezone)
 	r.Type = types.StringValue(string(resp.Type))

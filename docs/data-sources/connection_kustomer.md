@@ -14,7 +14,7 @@ ConnectionKUSTOMER DataSource
 
 ```terraform
 data "etleap_connection_kustomer" "my_connectionkustomer" {
-  id = "31f4b1e1-ba64-4c3e-a710-653f59f6488a"
+  id = "a64c3ea7-1065-43f5-9f64-88a539ef9a32"
 }
 ```
 

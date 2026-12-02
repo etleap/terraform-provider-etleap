@@ -1,3 +1,3 @@
 data "etleap_connection_uservoice" "my_connectionuservoice" {
-  id = "071fb08d-b26a-4bdf-8cf9-985482c30b77"
+  id = "26abdf4c-f998-4548-ac30-b7753a6155da"
 }

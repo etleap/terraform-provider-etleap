@@ -14,7 +14,7 @@ ConnectionCRITEO DataSource
 
 ```terraform
 data "etleap_connection_criteo" "my_connectioncriteo" {
-  id = "016d64fc-1e46-4ed0-867b-a256ac5d88fc"
+  id = "e46ed086-7ba2-456a-85d8-8fc9dba6b988"
 }
 ```
 

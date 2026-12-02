@@ -1,3 +1,3 @@
 data "etleap_connection_tik_tok_ads" "my_connectiontik_tok_ads" {
-  id = "9fd0217f-cbfa-41ad-8a59-8b5f09924f6e"
+  id = "bfa1adca-598b-45f0-9924-f6ee33942d54"
 }
