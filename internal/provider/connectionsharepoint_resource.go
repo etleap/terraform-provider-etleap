@@ -21,6 +21,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -48,6 +49,7 @@ type ConnectionSHAREPOINTResourceModel struct {
 	DeletionOfExportProducts types.Bool              `tfsdk:"deletion_of_export_products"`
 	ID                       types.String            `tfsdk:"id"`
 	Name                     types.String            `tfsdk:"name"`
+	SiteURL                  types.String            `tfsdk:"site_url"`
 	Status                   types.String            `tfsdk:"status"`
 	Type                     types.String            `tfsdk:"type"`
 	UpdateSchedule           *UpdateScheduleTypes    `tfsdk:"update_schedule"`
@@ -306,6 +308,15 @@ func (r *ConnectionSHAREPOINTResource) Schema(ctx context.Context, req resource.
 				},
 				Required:    true,
 				Description: `The unique name of this connection.`,
+			},
+			"site_url": schema.StringAttribute{
+				Computed: true,
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+					speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+				},
+				Optional:    true,
+				Description: `The address of a SharePoint site, for example https://etleap.sharepoint.com/sites/Finance. When it is set, this connection only reads that site. Use it for a site that SharePoint search does not find. This field cannot be edited after the connection is created. Requires replacement if changed. `,
 			},
 			"status": schema.StringAttribute{
 				Computed: true,

@@ -620,6 +620,8 @@ type ConnectionSharepoint struct {
 	UpdateSchedule *ConnectionSharepointUpdateScheduleTypes `json:"updateSchedule,omitempty"`
 	// When an update schedule is not defined for a connection, the default schedule is used. The default defined individually per `pipelineMode` and may be subject to change.
 	DefaultUpdateSchedule []ConnectionSharepointDefaultUpdateSchedule `json:"defaultUpdateSchedule"`
+	// The address of a SharePoint site, for example https://etleap.sharepoint.com/sites/Finance. When it is set, this connection only reads that site. Use it for a site that SharePoint search does not find. This field cannot be edited after the connection is created.
+	SiteURL *string `json:"siteUrl,omitempty"`
 }
 
 func (c ConnectionSharepoint) MarshalJSON() ([]byte, error) {
@@ -731,6 +733,13 @@ func (o *ConnectionSharepoint) GetDefaultUpdateSchedule() []ConnectionSharepoint
 	return o.DefaultUpdateSchedule
 }
 
+func (o *ConnectionSharepoint) GetSiteURL() *string {
+	if o == nil {
+		return nil
+	}
+	return o.SiteURL
+}
+
 type ConnectionSharepointInput struct {
 	// The unique name of this connection.
 	Name string                   `json:"name"`
@@ -739,6 +748,8 @@ type ConnectionSharepointInput struct {
 	UpdateSchedule *ConnectionSharepointUpdateScheduleTypes `json:"updateSchedule,omitempty"`
 	// Code retrieved from `/connections/oauth2-initiation`. **Note:** it is short-lived, therefore the connection creation should be done as soon as code is returned.
 	Code string `json:"code"`
+	// The address of a SharePoint site, for example https://etleap.sharepoint.com/sites/Finance. When it is set, this connection only reads that site. Use it for a site that SharePoint search does not find. This field cannot be edited after the connection is created.
+	SiteURL *string `json:"siteUrl,omitempty"`
 }
 
 func (o *ConnectionSharepointInput) GetName() string {
@@ -809,4 +820,11 @@ func (o *ConnectionSharepointInput) GetCode() string {
 		return ""
 	}
 	return o.Code
+}
+
+func (o *ConnectionSharepointInput) GetSiteURL() *string {
+	if o == nil {
+		return nil
+	}
+	return o.SiteURL
 }

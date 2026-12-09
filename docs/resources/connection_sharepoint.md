@@ -17,6 +17,7 @@ resource "etleap_connection_sharepoint" "my_connectionsharepoint" {
   code                        = "...my_code..."
   deletion_of_export_products = false
   name                        = "Randy Barton MD"
+  site_url                    = "...my_site_url..."
   type                        = "SHAREPOINT"
 }
 ```
@@ -33,6 +34,7 @@ resource "etleap_connection_sharepoint" "my_connectionsharepoint" {
 ### Optional
 
 - `deletion_of_export_products` (Boolean) Applicable for REDSHIFT and SNOWFLAKE connections only in the case when there are pipelines that use this connection as a destination, and these pipelines have been migrated to use a different destination. Specifies whether any tables created by these pipelines in this destination should be deleted. Defaults to `false`. Default: false
+- `site_url` (String) The address of a SharePoint site, for example https://etleap.sharepoint.com/sites/Finance. When it is set, this connection only reads that site. Use it for a site that SharePoint search does not find. This field cannot be edited after the connection is created. Requires replacement if changed.
 - `update_schedule` (Attributes) The update schedule defined at the connection level is used as the default for all pipelines ingesting from this source connection, unless overriden for a pipeline. If undefined, the `defaultUpdateSchedule` is used instead. (see [below for nested schema](#nestedatt--update_schedule))
 
 ### Read-Only

@@ -1,12 +1,12 @@
 lockVersion: 2.0.0
 id: 7ebb3741-2ac6-4c7d-96db-cce06c3d2bb5
 management:
-  docChecksum: 488560b124adcfe91b2ca199d764ff20
-  docVersion: 2.14.10
+  docChecksum: 366772ca8578502a0621fdbe94a9188d
+  docVersion: 2.14.11
   speakeasyVersion: internal
   generationVersion: 2.248.6
-  releaseVersion: 0.8.5
-  configChecksum: ec59048c489ef747599ee1a99184f2ac
+  releaseVersion: 0.8.6
+  configChecksum: f6bd3350d0b074544e5883f81c0df738
 features:
   terraform:
     constsAndDefaults: 0.1.2

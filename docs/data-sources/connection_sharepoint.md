@@ -28,6 +28,7 @@ data "etleap_connection_sharepoint" "my_connectionsharepoint" {
 - `default_update_schedule` (Attributes List) When an update schedule is not defined for a connection, the default schedule is used. The default defined individually per `pipelineMode` and may be subject to change. (see [below for nested schema](#nestedatt--default_update_schedule))
 - `id` (String) The ID of this resource.
 - `name` (String) The unique name of this connection.
+- `site_url` (String) The address of a SharePoint site, for example https://etleap.sharepoint.com/sites/Finance. When it is set, this connection only reads that site. Use it for a site that SharePoint search does not find. This field cannot be edited after the connection is created.
 - `status` (String) The current status of the connection. must be one of ["UNKNOWN", "UP", "DOWN", "RESIZE", "MAINTENANCE", "QUOTA", "CREATING"]
 - `type` (String) must be one of ["SHAREPOINT"]
 - `update_schedule` (Attributes) The update schedule defined at the connection level is used as the default for all pipelines ingesting from this source connection, unless overriden for a pipeline. If undefined, the `defaultUpdateSchedule` is used instead. (see [below for nested schema](#nestedatt--update_schedule))

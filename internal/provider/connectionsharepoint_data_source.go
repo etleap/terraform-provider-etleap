@@ -33,6 +33,7 @@ type ConnectionSHAREPOINTDataSourceModel struct {
 	DefaultUpdateSchedule []DefaultUpdateSchedule `tfsdk:"default_update_schedule"`
 	ID                    types.String            `tfsdk:"id"`
 	Name                  types.String            `tfsdk:"name"`
+	SiteURL               types.String            `tfsdk:"site_url"`
 	Status                types.String            `tfsdk:"status"`
 	Type                  types.String            `tfsdk:"type"`
 	UpdateSchedule        *UpdateScheduleTypes    `tfsdk:"update_schedule"`
@@ -160,6 +161,10 @@ func (r *ConnectionSHAREPOINTDataSource) Schema(ctx context.Context, req datasou
 			"name": schema.StringAttribute{
 				Computed:    true,
 				Description: `The unique name of this connection.`,
+			},
+			"site_url": schema.StringAttribute{
+				Computed:    true,
+				Description: `The address of a SharePoint site, for example https://etleap.sharepoint.com/sites/Finance. When it is set, this connection only reads that site. Use it for a site that SharePoint search does not find. This field cannot be edited after the connection is created.`,
 			},
 			"status": schema.StringAttribute{
 				Computed:    true,

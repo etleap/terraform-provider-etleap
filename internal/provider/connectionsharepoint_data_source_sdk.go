@@ -66,6 +66,7 @@ func (r *ConnectionSHAREPOINTDataSourceModel) RefreshFromSharedConnectionSharepo
 	}
 	r.ID = types.StringValue(resp.ID)
 	r.Name = types.StringValue(resp.Name)
+	r.SiteURL = types.StringPointerValue(resp.SiteURL)
 	r.Status = types.StringValue(string(resp.Status))
 	r.Type = types.StringValue(string(resp.Type))
 	if resp.UpdateSchedule == nil {

@@ -101,11 +101,18 @@ func (r *ConnectionSHAREPOINTResourceModel) ToSharedConnectionSharepointInput() 
 		}
 	}
 	code := r.Code.ValueString()
+	siteURL := new(string)
+	if !r.SiteURL.IsUnknown() && !r.SiteURL.IsNull() {
+		*siteURL = r.SiteURL.ValueString()
+	} else {
+		siteURL = nil
+	}
 	out := shared.ConnectionSharepointInput{
 		Name:           name,
 		Type:           typeVar,
 		UpdateSchedule: updateSchedule,
 		Code:           code,
+		SiteURL:        siteURL,
 	}
 	return &out
 }
@@ -168,6 +175,7 @@ func (r *ConnectionSHAREPOINTResourceModel) RefreshFromSharedConnectionSharepoin
 	}
 	r.ID = types.StringValue(resp.ID)
 	r.Name = types.StringValue(resp.Name)
+	r.SiteURL = types.StringPointerValue(resp.SiteURL)
 	r.Status = types.StringValue(string(resp.Status))
 	r.Type = types.StringValue(string(resp.Type))
 	if resp.UpdateSchedule == nil {
