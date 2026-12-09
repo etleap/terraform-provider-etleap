@@ -82,7 +82,7 @@ func (r *ConnectionGOOGLESHEETSResource) Schema(ctx context.Context, req resourc
 				},
 				Optional:    true,
 				Default:     stringdefault.StaticString("OAUTH"),
-				Description: `How Etleap authenticates with Google Sheets. With ` + "`" + `SERVICE_ACCOUNT` + "`" + `, Etleap provisions a dedicated Google service account for this connection and returns its address as ` + "`" + `serviceAccountEmail` + "`" + `. Share the spreadsheets you want to create a pipeline from with that address as a Viewer. ` + "`" + `OAUTH` + "`" + ` is a legacy method that requires the ` + "`" + `code` + "`" + ` to be present. Defaults to ` + "`" + `OAUTH` + "`" + ` when omitted, and cannot be changed after the connection has been created. Requires replacement if changed. ; must be one of ["OAUTH", "SERVICE_ACCOUNT"]; Default: "OAUTH"`,
+				Description: `How Etleap authenticates with Google Sheets. With ` + "`" + `SERVICE_ACCOUNT` + "`" + `, Etleap provisions a dedicated Google service account for this connection and returns its address as ` + "`" + `serviceAccountEmail` + "`" + `. Share the spreadsheets you want to create a pipeline from with that address as a Viewer. ` + "`" + `OAUTH` + "`" + ` is a legacy method that is being retired, new connections must set ` + "`" + `SERVICE_ACCOUNT` + "`" + `. Requires replacement if changed. ; must be one of ["OAUTH", "SERVICE_ACCOUNT"]; Default: "OAUTH"`,
 				Validators: []validator.String{
 					stringvalidator.OneOf(
 						"OAUTH",
@@ -92,7 +92,7 @@ func (r *ConnectionGOOGLESHEETSResource) Schema(ctx context.Context, req resourc
 			},
 			"code": schema.StringAttribute{
 				Optional:    true,
-				Description: `Code retrieved from ` + "`" + `/connections/oauth2-initiation` + "`" + `. Required when ` + "`" + `authenticationMethod` + "`" + ` is ` + "`" + `OAUTH` + "`" + ` or omitted, and must be omitted when it is ` + "`" + `SERVICE_ACCOUNT` + "`" + `. **Note:** The code is short-lived, therefore the connection creation should be done as soon as code is returned.`,
+				Description: `Code retrieved from ` + "`" + `/connections/oauth2-initiation` + "`" + `. Only used by legacy ` + "`" + `OAUTH` + "`" + ` connections, it must be omitted when creating a connection.`,
 			},
 			"create_date": schema.StringAttribute{
 				Computed: true,

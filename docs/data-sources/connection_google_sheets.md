@@ -24,7 +24,7 @@ data "etleap_connection_google_sheets" "my_connectiongoogle_sheets" {
 ### Read-Only
 
 - `active` (Boolean) Whether this connection has been marked as active.
-- `authentication_method` (String) How Etleap authenticates with Google Sheets. With `SERVICE_ACCOUNT`, Etleap provisions a dedicated Google service account for this connection and returns its address as `serviceAccountEmail`. Share the spreadsheets you want to create a pipeline from with that address as a Viewer. `OAUTH` is a legacy method that requires the `code` to be present. Defaults to `OAUTH` when omitted, and cannot be changed after the connection has been created. must be one of ["OAUTH", "SERVICE_ACCOUNT"]
+- `authentication_method` (String) How Etleap authenticates with Google Sheets. With `SERVICE_ACCOUNT`, Etleap provisions a dedicated Google service account for this connection and returns its address as `serviceAccountEmail`. Share the spreadsheets you want to create a pipeline from with that address as a Viewer. `OAUTH` is a legacy method that is being retired, new connections must set `SERVICE_ACCOUNT`. must be one of ["OAUTH", "SERVICE_ACCOUNT"]
 - `create_date` (String) The date and time when then the connection was created.
 - `default_update_schedule` (Attributes List) When an update schedule is not defined for a connection, the default schedule is used. The default defined individually per `pipelineMode` and may be subject to change. (see [below for nested schema](#nestedatt--default_update_schedule))
 - `id` (String) The ID of this resource.

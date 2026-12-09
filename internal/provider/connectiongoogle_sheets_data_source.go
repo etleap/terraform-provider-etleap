@@ -58,7 +58,7 @@ func (r *ConnectionGOOGLESHEETSDataSource) Schema(ctx context.Context, req datas
 			},
 			"authentication_method": schema.StringAttribute{
 				Computed:    true,
-				Description: `How Etleap authenticates with Google Sheets. With ` + "`" + `SERVICE_ACCOUNT` + "`" + `, Etleap provisions a dedicated Google service account for this connection and returns its address as ` + "`" + `serviceAccountEmail` + "`" + `. Share the spreadsheets you want to create a pipeline from with that address as a Viewer. ` + "`" + `OAUTH` + "`" + ` is a legacy method that requires the ` + "`" + `code` + "`" + ` to be present. Defaults to ` + "`" + `OAUTH` + "`" + ` when omitted, and cannot be changed after the connection has been created. must be one of ["OAUTH", "SERVICE_ACCOUNT"]`,
+				Description: `How Etleap authenticates with Google Sheets. With ` + "`" + `SERVICE_ACCOUNT` + "`" + `, Etleap provisions a dedicated Google service account for this connection and returns its address as ` + "`" + `serviceAccountEmail` + "`" + `. Share the spreadsheets you want to create a pipeline from with that address as a Viewer. ` + "`" + `OAUTH` + "`" + ` is a legacy method that is being retired, new connections must set ` + "`" + `SERVICE_ACCOUNT` + "`" + `. must be one of ["OAUTH", "SERVICE_ACCOUNT"]`,
 			},
 			"create_date": schema.StringAttribute{
 				Computed:    true,

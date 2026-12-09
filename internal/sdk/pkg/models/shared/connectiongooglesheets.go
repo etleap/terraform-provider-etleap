@@ -604,7 +604,7 @@ func (o *ConnectionGoogleSheetsDefaultUpdateSchedule) GetUpdateScheduleCron() *U
 	return nil
 }
 
-// AuthenticationMethod - How Etleap authenticates with Google Sheets. With `SERVICE_ACCOUNT`, Etleap provisions a dedicated Google service account for this connection and returns its address as `serviceAccountEmail`. Share the spreadsheets you want to create a pipeline from with that address as a Viewer. `OAUTH` is a legacy method that requires the `code` to be present. Defaults to `OAUTH` when omitted, and cannot be changed after the connection has been created.
+// AuthenticationMethod - How Etleap authenticates with Google Sheets. With `SERVICE_ACCOUNT`, Etleap provisions a dedicated Google service account for this connection and returns its address as `serviceAccountEmail`. Share the spreadsheets you want to create a pipeline from with that address as a Viewer. `OAUTH` is a legacy method that is being retired, new connections must set `SERVICE_ACCOUNT`.
 type AuthenticationMethod string
 
 const (
@@ -648,7 +648,7 @@ type ConnectionGoogleSheets struct {
 	UpdateSchedule *ConnectionGoogleSheetsUpdateScheduleTypes `json:"updateSchedule,omitempty"`
 	// When an update schedule is not defined for a connection, the default schedule is used. The default defined individually per `pipelineMode` and may be subject to change.
 	DefaultUpdateSchedule []ConnectionGoogleSheetsDefaultUpdateSchedule `json:"defaultUpdateSchedule"`
-	// How Etleap authenticates with Google Sheets. With `SERVICE_ACCOUNT`, Etleap provisions a dedicated Google service account for this connection and returns its address as `serviceAccountEmail`. Share the spreadsheets you want to create a pipeline from with that address as a Viewer. `OAUTH` is a legacy method that requires the `code` to be present. Defaults to `OAUTH` when omitted, and cannot be changed after the connection has been created.
+	// How Etleap authenticates with Google Sheets. With `SERVICE_ACCOUNT`, Etleap provisions a dedicated Google service account for this connection and returns its address as `serviceAccountEmail`. Share the spreadsheets you want to create a pipeline from with that address as a Viewer. `OAUTH` is a legacy method that is being retired, new connections must set `SERVICE_ACCOUNT`.
 	AuthenticationMethod *AuthenticationMethod `default:"OAUTH" json:"authenticationMethod"`
 	// Address of the Google service account provisioned for this connection. Only present when `authenticationMethod` is `SERVICE_ACCOUNT`.
 	ServiceAccountEmail *string `json:"serviceAccountEmail,omitempty"`
@@ -791,9 +791,9 @@ type ConnectionGoogleSheetsInput struct {
 	Type ConnectionGoogleSheetsType `json:"type"`
 	// The update schedule defined at the connection level is used as the default for all pipelines ingesting from this source connection, unless overriden for a pipeline. If undefined, the `defaultUpdateSchedule` is used instead.
 	UpdateSchedule *ConnectionGoogleSheetsUpdateScheduleTypes `json:"updateSchedule,omitempty"`
-	// How Etleap authenticates with Google Sheets. With `SERVICE_ACCOUNT`, Etleap provisions a dedicated Google service account for this connection and returns its address as `serviceAccountEmail`. Share the spreadsheets you want to create a pipeline from with that address as a Viewer. `OAUTH` is a legacy method that requires the `code` to be present. Defaults to `OAUTH` when omitted, and cannot be changed after the connection has been created.
+	// How Etleap authenticates with Google Sheets. With `SERVICE_ACCOUNT`, Etleap provisions a dedicated Google service account for this connection and returns its address as `serviceAccountEmail`. Share the spreadsheets you want to create a pipeline from with that address as a Viewer. `OAUTH` is a legacy method that is being retired, new connections must set `SERVICE_ACCOUNT`.
 	AuthenticationMethod *AuthenticationMethod `default:"OAUTH" json:"authenticationMethod"`
-	// Code retrieved from `/connections/oauth2-initiation`. Required when `authenticationMethod` is `OAUTH` or omitted, and must be omitted when it is `SERVICE_ACCOUNT`. **Note:** The code is short-lived, therefore the connection creation should be done as soon as code is returned.
+	// Code retrieved from `/connections/oauth2-initiation`. Only used by legacy `OAUTH` connections, it must be omitted when creating a connection.
 	Code *string `json:"code,omitempty"`
 }
 
