@@ -146,9 +146,9 @@ func New(opts ...SDKOption) *SDK {
 		sdkConfiguration: sdkConfiguration{
 			Language:          "go",
 			OpenAPIDocVersion: "2.14.10",
-			SDKVersion:        "0.8.4",
+			SDKVersion:        "0.8.5",
 			GenVersion:        "2.248.6",
-			UserAgent:         "speakeasy-sdk/go 0.8.4 2.248.6 2.14.10 etleap",
+			UserAgent:         "speakeasy-sdk/go 0.8.5 2.248.6 2.14.10 etleap",
 		},
 	}
 	for _, opt := range opts {
