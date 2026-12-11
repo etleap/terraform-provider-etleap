@@ -316,7 +316,7 @@ func (r *ConnectionSHAREPOINTResource) Schema(ctx context.Context, req resource.
 					speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 				},
 				Optional:    true,
-				Description: `The address of a SharePoint site, for example https://etleap.sharepoint.com/sites/Finance. When it is set, this connection only reads that site. Use it for a site that SharePoint search does not find. This field cannot be edited after the connection is created. Requires replacement if changed. `,
+				Description: `The address of a SharePoint site, for example https://etleap.sharepoint.com/sites/Finance. When it is set, this connection only reads that site. Use it for a site that SharePoint search does not find. This field cannot be edited after the connection is created. To read a folder that you can open but cannot browse to, enter the folder's address: the file picker then leads to it. Requires replacement if changed. `,
 			},
 			"status": schema.StringAttribute{
 				Computed: true,

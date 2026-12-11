@@ -164,7 +164,7 @@ func (r *ConnectionSHAREPOINTDataSource) Schema(ctx context.Context, req datasou
 			},
 			"site_url": schema.StringAttribute{
 				Computed:    true,
-				Description: `The address of a SharePoint site, for example https://etleap.sharepoint.com/sites/Finance. When it is set, this connection only reads that site. Use it for a site that SharePoint search does not find. This field cannot be edited after the connection is created.`,
+				Description: `The address of a SharePoint site, for example https://etleap.sharepoint.com/sites/Finance. When it is set, this connection only reads that site. Use it for a site that SharePoint search does not find. This field cannot be edited after the connection is created. To read a folder that you can open but cannot browse to, enter the folder's address: the file picker then leads to it.`,
 			},
 			"status": schema.StringAttribute{
 				Computed:    true,
