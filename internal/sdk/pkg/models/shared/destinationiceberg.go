@@ -42,9 +42,9 @@ type DestinationIceberg struct {
 	PrimaryKey []string `json:"primaryKey,omitempty"`
 	// Whether schema changes detected during transformation should be handled automatically or not. Defaults to `true`.
 	AutomaticSchemaChanges *bool `default:"true" json:"automaticSchemaChanges"`
-	// The schema in the destination that the tables will be created in. If this is not specified or set to `null` then the schema specified on the connection is used.
-	Schema *string `json:"schema,omitempty"`
-	Table  string  `json:"table"`
+	// The Glue database in the destination that the tables will be created in.
+	Schema string `json:"schema"`
+	Table  string `json:"table"`
 }
 
 func (d DestinationIceberg) MarshalJSON() ([]byte, error) {
@@ -93,9 +93,9 @@ func (o *DestinationIceberg) GetAutomaticSchemaChanges() *bool {
 	return o.AutomaticSchemaChanges
 }
 
-func (o *DestinationIceberg) GetSchema() *string {
+func (o *DestinationIceberg) GetSchema() string {
 	if o == nil {
-		return nil
+		return ""
 	}
 	return o.Schema
 }

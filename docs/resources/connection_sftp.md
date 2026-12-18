@@ -40,8 +40,9 @@ resource "etleap_connection_sftp" "my_connectionsftp" {
 
 ### Optional
 
+- `authentication` (Attributes) How Etleap authenticates with the SFTP server. On update, omit it to keep the current method and secrets. (see [below for nested schema](#nestedatt--authentication))
 - `deletion_of_export_products` (Boolean) Applicable for REDSHIFT and SNOWFLAKE connections only in the case when there are pipelines that use this connection as a destination, and these pipelines have been migrated to use a different destination. Specifies whether any tables created by these pipelines in this destination should be deleted. Defaults to `false`. Default: false
-- `password` (String) If set to `null`, Public Key Authentication will be used.
+- `password` (String) Deprecated. Use `authentication` instead.
 - `pgp_secret_key` (String) ASCII-armored PGP private key used to decrypt PGP-encrypted files. If provided, Etleap will automatically decrypt any PGP-encrypted files before processing.
 - `update_schedule` (Attributes) The update schedule defined at the connection level is used as the default for all pipelines ingesting from this source connection, unless overriden for a pipeline. If undefined, the `defaultUpdateSchedule` is used instead. (see [below for nested schema](#nestedatt--update_schedule))
 
@@ -53,6 +54,43 @@ resource "etleap_connection_sftp" "my_connectionsftp" {
 - `id` (String) The unique identifier of the connection.
 - `status` (String) The current status of the connection. must be one of ["UNKNOWN", "UP", "DOWN", "RESIZE", "MAINTENANCE", "QUOTA", "CREATING"]
 - `use_public_key_authentication` (Boolean) Set to `true` if this connection is using Public Key Authentication instead of password authentication.
+
+<a id="nestedatt--authentication"></a>
+### Nested Schema for `authentication`
+
+Optional:
+
+- `custom_key` (Attributes) Etleap uses your own private key from your SFTP provider. (see [below for nested schema](#nestedatt--authentication--custom_key))
+- `etleap_key` (Attributes) Etleap uses a key pair that Etleap creates. Add the Etleap public key of the user that sets up the connection to the SFTP user's `authorized_keys` file. (see [below for nested schema](#nestedatt--authentication--etleap_key))
+- `password` (Attributes) Etleap uses the password of your SFTP user. (see [below for nested schema](#nestedatt--authentication--password))
+
+<a id="nestedatt--authentication--custom_key"></a>
+### Nested Schema for `authentication.custom_key`
+
+Optional:
+
+- `private_key` (String) The private key in OpenSSH, PEM (RSA), PKCS#8 or PuTTY `.ppk` version 2 (RSA) format. This property is stored as a secret in Etleap. Not Null
+- `private_key_passphrase` (String) The passphrase of `privateKey`, if the key is encrypted. Etleap uses it to decrypt the key and does not store it.
+- `type` (String) must be one of ["CUSTOM_KEY"]; Default: "CUSTOM_KEY"
+
+
+<a id="nestedatt--authentication--etleap_key"></a>
+### Nested Schema for `authentication.etleap_key`
+
+Optional:
+
+- `type` (String) must be one of ["ETLEAP_KEY"]; Default: "ETLEAP_KEY"
+
+
+<a id="nestedatt--authentication--password"></a>
+### Nested Schema for `authentication.password`
+
+Optional:
+
+- `password` (String) The password of the SFTP user. This property is stored as a secret in Etleap. Not Null
+- `type` (String) must be one of ["PASSWORD"]; Default: "PASSWORD"
+
+
 
 <a id="nestedatt--update_schedule"></a>
 ### Nested Schema for `update_schedule`

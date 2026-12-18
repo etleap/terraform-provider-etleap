@@ -3828,12 +3828,7 @@ func (r *PipelineResourceModel) ToSharedPipelineInput() *shared.PipelineInput {
 		} else {
 			automaticSchemaChanges4 = nil
 		}
-		schema18 := new(string)
-		if !r.Destination.Iceberg.Schema.IsUnknown() && !r.Destination.Iceberg.Schema.IsNull() {
-			*schema18 = r.Destination.Iceberg.Schema.ValueString()
-		} else {
-			schema18 = nil
-		}
+		schema18 := r.Destination.Iceberg.Schema.ValueString()
 		table22 := r.Destination.Iceberg.Table.ValueString()
 		destinationIceberg = &shared.DestinationIceberg{
 			Type:                   typeVar112,
@@ -4211,7 +4206,7 @@ func (r *PipelineResourceModel) RefreshFromSharedPipelineOutput(resp *shared.Pip
 			for _, v := range destinationsItem.Destination.DestinationIceberg.PrimaryKey {
 				destinations1.Destination.Iceberg.PrimaryKey = append(destinations1.Destination.Iceberg.PrimaryKey, types.StringValue(v))
 			}
-			destinations1.Destination.Iceberg.Schema = types.StringPointerValue(destinationsItem.Destination.DestinationIceberg.Schema)
+			destinations1.Destination.Iceberg.Schema = types.StringValue(destinationsItem.Destination.DestinationIceberg.Schema)
 			destinations1.Destination.Iceberg.Table = types.StringValue(destinationsItem.Destination.DestinationIceberg.Table)
 			destinations1.Destination.Iceberg.Type = types.StringValue(string(destinationsItem.Destination.DestinationIceberg.Type))
 			destinations1.Destination.Iceberg.WaitForQualityCheck = types.BoolPointerValue(destinationsItem.Destination.DestinationIceberg.WaitForQualityCheck)

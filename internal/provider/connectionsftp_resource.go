@@ -21,6 +21,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -42,6 +43,7 @@ type ConnectionSFTPResource struct {
 // ConnectionSFTPResourceModel describes the resource data model.
 type ConnectionSFTPResourceModel struct {
 	Active                     types.Bool              `tfsdk:"active"`
+	Authentication             *SftpAuthentication     `tfsdk:"authentication"`
 	BaseDirectory              types.String            `tfsdk:"base_directory"`
 	CreateDate                 types.String            `tfsdk:"create_date"`
 	DefaultUpdateSchedule      []DefaultUpdateSchedule `tfsdk:"default_update_schedule"`
@@ -74,6 +76,121 @@ func (r *ConnectionSFTPResource) Schema(ctx context.Context, req resource.Schema
 					speakeasy_boolplanmodifier.SuppressDiff(speakeasy_boolplanmodifier.ExplicitSuppress),
 				},
 				Description: `Whether this connection has been marked as active.`,
+			},
+			"authentication": schema.SingleNestedAttribute{
+				Computed: true,
+				PlanModifiers: []planmodifier.Object{
+					speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
+				},
+				Optional: true,
+				Attributes: map[string]schema.Attribute{
+					"custom_key": schema.SingleNestedAttribute{
+						Computed: true,
+						PlanModifiers: []planmodifier.Object{
+							speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
+						},
+						Optional: true,
+						Attributes: map[string]schema.Attribute{
+							"private_key": schema.StringAttribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.String{
+									speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+								},
+								Optional:    true,
+								Description: `The private key in OpenSSH, PEM (RSA), PKCS#8 or PuTTY ` + "`" + `.ppk` + "`" + ` version 2 (RSA) format. This property is stored as a secret in Etleap. Not Null`,
+								Validators: []validator.String{
+									speakeasy_stringvalidators.NotNull(),
+								},
+							},
+							"private_key_passphrase": schema.StringAttribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.String{
+									speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+								},
+								Optional:    true,
+								Description: `The passphrase of ` + "`" + `privateKey` + "`" + `, if the key is encrypted. Etleap uses it to decrypt the key and does not store it.`,
+							},
+							"type": schema.StringAttribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.String{
+									speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+								},
+								Optional:    true,
+								Default:     stringdefault.StaticString("CUSTOM_KEY"),
+								Description: `must be one of ["CUSTOM_KEY"]; Default: "CUSTOM_KEY"`,
+								Validators: []validator.String{
+									stringvalidator.OneOf(
+										"CUSTOM_KEY",
+									),
+								},
+							},
+						},
+						Description: `Etleap uses your own private key from your SFTP provider.`,
+					},
+					"etleap_key": schema.SingleNestedAttribute{
+						Computed: true,
+						PlanModifiers: []planmodifier.Object{
+							speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
+						},
+						Optional: true,
+						Attributes: map[string]schema.Attribute{
+							"type": schema.StringAttribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.String{
+									speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+								},
+								Optional:    true,
+								Default:     stringdefault.StaticString("ETLEAP_KEY"),
+								Description: `must be one of ["ETLEAP_KEY"]; Default: "ETLEAP_KEY"`,
+								Validators: []validator.String{
+									stringvalidator.OneOf(
+										"ETLEAP_KEY",
+									),
+								},
+							},
+						},
+						Description: `Etleap uses a key pair that Etleap creates. Add the Etleap public key of the user that sets up the connection to the SFTP user's ` + "`" + `authorized_keys` + "`" + ` file.`,
+					},
+					"password": schema.SingleNestedAttribute{
+						Computed: true,
+						PlanModifiers: []planmodifier.Object{
+							speakeasy_objectplanmodifier.SuppressDiff(speakeasy_objectplanmodifier.ExplicitSuppress),
+						},
+						Optional: true,
+						Attributes: map[string]schema.Attribute{
+							"password": schema.StringAttribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.String{
+									speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+								},
+								Optional:    true,
+								Description: `The password of the SFTP user. This property is stored as a secret in Etleap. Not Null`,
+								Validators: []validator.String{
+									speakeasy_stringvalidators.NotNull(),
+								},
+							},
+							"type": schema.StringAttribute{
+								Computed: true,
+								PlanModifiers: []planmodifier.String{
+									speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+								},
+								Optional:    true,
+								Default:     stringdefault.StaticString("PASSWORD"),
+								Description: `must be one of ["PASSWORD"]; Default: "PASSWORD"`,
+								Validators: []validator.String{
+									stringvalidator.OneOf(
+										"PASSWORD",
+									),
+								},
+							},
+						},
+						Description: `Etleap uses the password of your SFTP user.`,
+					},
+				},
+				Description: `How Etleap authenticates with the SFTP server. On update, omit it to keep the current method and secrets.`,
+				Validators: []validator.Object{
+					validators.ExactlyOneChild(),
+				},
 			},
 			"base_directory": schema.StringAttribute{
 				PlanModifiers: []planmodifier.String{
@@ -325,7 +442,7 @@ func (r *ConnectionSFTPResource) Schema(ctx context.Context, req resource.Schema
 			},
 			"password": schema.StringAttribute{
 				Optional:    true,
-				Description: `If set to ` + "`" + `null` + "`" + `, Public Key Authentication will be used.`,
+				Description: `Deprecated. Use ` + "`" + `authentication` + "`" + ` instead.`,
 			},
 			"pgp_secret_key": schema.StringAttribute{
 				Optional:    true,

@@ -10,10 +10,8 @@ import (
 type GetPrimaryKeyOverrideRequest struct {
 	// The connection id.
 	ID string `pathParam:"style=simple,explode=false,name=id"`
-	// The schema of the table.
-	Schema string `pathParam:"style=simple,explode=false,name=schema"`
-	// The table name.
-	Table string `pathParam:"style=simple,explode=false,name=table"`
+	// The primary key override id.
+	OverrideID string `pathParam:"style=simple,explode=false,name=overrideId"`
 }
 
 func (o *GetPrimaryKeyOverrideRequest) GetID() string {
@@ -23,18 +21,11 @@ func (o *GetPrimaryKeyOverrideRequest) GetID() string {
 	return o.ID
 }
 
-func (o *GetPrimaryKeyOverrideRequest) GetSchema() string {
+func (o *GetPrimaryKeyOverrideRequest) GetOverrideID() string {
 	if o == nil {
 		return ""
 	}
-	return o.Schema
-}
-
-func (o *GetPrimaryKeyOverrideRequest) GetTable() string {
-	if o == nil {
-		return ""
-	}
-	return o.Table
+	return o.OverrideID
 }
 
 type GetPrimaryKeyOverrideResponse struct {

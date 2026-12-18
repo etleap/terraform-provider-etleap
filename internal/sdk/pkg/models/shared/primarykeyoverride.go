@@ -2,6 +2,11 @@
 
 package shared
 
+import (
+	"github.com/etleap/terraform-provider-etleap/internal/sdk/pkg/utils"
+	"time"
+)
+
 type PrimaryKeyOverride struct {
 	// The schema name for which the primary key is being overridden.
 	Schema string `json:"schema"`
@@ -9,6 +14,25 @@ type PrimaryKeyOverride struct {
 	Table string `json:"table"`
 	// The primary key columns for the table.
 	PrimaryKey []string `json:"primaryKey"`
+	// The id of the primary key override.
+	ID string `json:"id"`
+	// The date and time when the override was created.
+	CreateDate time.Time `json:"createDate"`
+	// The date and time when the override was last updated.
+	UpdateDate time.Time `json:"updateDate"`
+	// The pipelines that you can access that use this override as their primary key. The override cannot be changed or removed while any pipeline uses it, including a pipeline that you cannot access.
+	Pipelines []PrimaryKeyOverridePipeline `json:"pipelines"`
+}
+
+func (p PrimaryKeyOverride) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PrimaryKeyOverride) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, false); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (o *PrimaryKeyOverride) GetSchema() string {
@@ -30,4 +54,32 @@ func (o *PrimaryKeyOverride) GetPrimaryKey() []string {
 		return []string{}
 	}
 	return o.PrimaryKey
+}
+
+func (o *PrimaryKeyOverride) GetID() string {
+	if o == nil {
+		return ""
+	}
+	return o.ID
+}
+
+func (o *PrimaryKeyOverride) GetCreateDate() time.Time {
+	if o == nil {
+		return time.Time{}
+	}
+	return o.CreateDate
+}
+
+func (o *PrimaryKeyOverride) GetUpdateDate() time.Time {
+	if o == nil {
+		return time.Time{}
+	}
+	return o.UpdateDate
+}
+
+func (o *PrimaryKeyOverride) GetPipelines() []PrimaryKeyOverridePipeline {
+	if o == nil {
+		return []PrimaryKeyOverridePipeline{}
+	}
+	return o.Pipelines
 }

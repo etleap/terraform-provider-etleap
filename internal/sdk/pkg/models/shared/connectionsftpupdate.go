@@ -498,6 +498,287 @@ func (u ConnectionSftpUpdateUpdateScheduleTypes) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type: all fields are null")
 }
 
+type SFTPAuthenticationCustomKeySFTPAuthenticationType string
+
+const (
+	SFTPAuthenticationCustomKeySFTPAuthenticationTypeCustomKey SFTPAuthenticationCustomKeySFTPAuthenticationType = "CUSTOM_KEY"
+)
+
+func (e SFTPAuthenticationCustomKeySFTPAuthenticationType) ToPointer() *SFTPAuthenticationCustomKeySFTPAuthenticationType {
+	return &e
+}
+
+func (e *SFTPAuthenticationCustomKeySFTPAuthenticationType) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "CUSTOM_KEY":
+		*e = SFTPAuthenticationCustomKeySFTPAuthenticationType(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for SFTPAuthenticationCustomKeySFTPAuthenticationType: %v", v)
+	}
+}
+
+// SFTPCustomPrivateKey - Etleap uses your own private key from your SFTP provider.
+type SFTPCustomPrivateKey struct {
+	Type *SFTPAuthenticationCustomKeySFTPAuthenticationType `default:"CUSTOM_KEY" json:"type"`
+	// The private key in OpenSSH, PEM (RSA), PKCS#8 or PuTTY `.ppk` version 2 (RSA) format. This property is stored as a secret in Etleap.
+	PrivateKey string `json:"privateKey"`
+	// The passphrase of `privateKey`, if the key is encrypted. Etleap uses it to decrypt the key and does not store it.
+	PrivateKeyPassphrase *string `json:"privateKeyPassphrase,omitempty"`
+}
+
+func (s SFTPCustomPrivateKey) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SFTPCustomPrivateKey) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, true); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (o *SFTPCustomPrivateKey) GetType() *SFTPAuthenticationCustomKeySFTPAuthenticationType {
+	if o == nil {
+		return nil
+	}
+	return o.Type
+}
+
+func (o *SFTPCustomPrivateKey) GetPrivateKey() string {
+	if o == nil {
+		return ""
+	}
+	return o.PrivateKey
+}
+
+func (o *SFTPCustomPrivateKey) GetPrivateKeyPassphrase() *string {
+	if o == nil {
+		return nil
+	}
+	return o.PrivateKeyPassphrase
+}
+
+type SFTPAuthenticationEtleapKeySFTPAuthenticationType string
+
+const (
+	SFTPAuthenticationEtleapKeySFTPAuthenticationTypeEtleapKey SFTPAuthenticationEtleapKeySFTPAuthenticationType = "ETLEAP_KEY"
+)
+
+func (e SFTPAuthenticationEtleapKeySFTPAuthenticationType) ToPointer() *SFTPAuthenticationEtleapKeySFTPAuthenticationType {
+	return &e
+}
+
+func (e *SFTPAuthenticationEtleapKeySFTPAuthenticationType) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "ETLEAP_KEY":
+		*e = SFTPAuthenticationEtleapKeySFTPAuthenticationType(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for SFTPAuthenticationEtleapKeySFTPAuthenticationType: %v", v)
+	}
+}
+
+// SFTPKeyGeneratedByEtleap - Etleap uses a key pair that Etleap creates. Add the Etleap public key of the user that sets up the connection to the SFTP user's `authorized_keys` file.
+type SFTPKeyGeneratedByEtleap struct {
+	Type *SFTPAuthenticationEtleapKeySFTPAuthenticationType `default:"ETLEAP_KEY" json:"type"`
+}
+
+func (s SFTPKeyGeneratedByEtleap) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SFTPKeyGeneratedByEtleap) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, true); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (o *SFTPKeyGeneratedByEtleap) GetType() *SFTPAuthenticationEtleapKeySFTPAuthenticationType {
+	if o == nil {
+		return nil
+	}
+	return o.Type
+}
+
+type SFTPAuthenticationType string
+
+const (
+	SFTPAuthenticationTypePassword SFTPAuthenticationType = "PASSWORD"
+)
+
+func (e SFTPAuthenticationType) ToPointer() *SFTPAuthenticationType {
+	return &e
+}
+
+func (e *SFTPAuthenticationType) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "PASSWORD":
+		*e = SFTPAuthenticationType(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for SFTPAuthenticationType: %v", v)
+	}
+}
+
+// SFTPPasswordAuthentication - Etleap uses the password of your SFTP user.
+type SFTPPasswordAuthentication struct {
+	Type *SFTPAuthenticationType `default:"PASSWORD" json:"type"`
+	// The password of the SFTP user. This property is stored as a secret in Etleap.
+	Password string `json:"password"`
+}
+
+func (s SFTPPasswordAuthentication) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SFTPPasswordAuthentication) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, true); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (o *SFTPPasswordAuthentication) GetType() *SFTPAuthenticationType {
+	if o == nil {
+		return nil
+	}
+	return o.Type
+}
+
+func (o *SFTPPasswordAuthentication) GetPassword() string {
+	if o == nil {
+		return ""
+	}
+	return o.Password
+}
+
+type ConnectionSFTPUpdateSFTPAuthenticationType string
+
+const (
+	ConnectionSFTPUpdateSFTPAuthenticationTypePassword  ConnectionSFTPUpdateSFTPAuthenticationType = "PASSWORD"
+	ConnectionSFTPUpdateSFTPAuthenticationTypeEtleapKey ConnectionSFTPUpdateSFTPAuthenticationType = "ETLEAP_KEY"
+	ConnectionSFTPUpdateSFTPAuthenticationTypeCustomKey ConnectionSFTPUpdateSFTPAuthenticationType = "CUSTOM_KEY"
+)
+
+// ConnectionSFTPUpdateSFTPAuthentication - How Etleap authenticates with the SFTP server. On update, omit it to keep the current method and secrets.
+type ConnectionSFTPUpdateSFTPAuthentication struct {
+	SFTPPasswordAuthentication *SFTPPasswordAuthentication
+	SFTPKeyGeneratedByEtleap   *SFTPKeyGeneratedByEtleap
+	SFTPCustomPrivateKey       *SFTPCustomPrivateKey
+
+	Type ConnectionSFTPUpdateSFTPAuthenticationType
+}
+
+func CreateConnectionSFTPUpdateSFTPAuthenticationPassword(password SFTPPasswordAuthentication) ConnectionSFTPUpdateSFTPAuthentication {
+	typ := ConnectionSFTPUpdateSFTPAuthenticationTypePassword
+
+	typStr := SFTPAuthenticationType(typ)
+	password.Type = &typStr
+
+	return ConnectionSFTPUpdateSFTPAuthentication{
+		SFTPPasswordAuthentication: &password,
+		Type:                       typ,
+	}
+}
+
+func CreateConnectionSFTPUpdateSFTPAuthenticationEtleapKey(etleapKey SFTPKeyGeneratedByEtleap) ConnectionSFTPUpdateSFTPAuthentication {
+	typ := ConnectionSFTPUpdateSFTPAuthenticationTypeEtleapKey
+
+	typStr := SFTPAuthenticationEtleapKeySFTPAuthenticationType(typ)
+	etleapKey.Type = &typStr
+
+	return ConnectionSFTPUpdateSFTPAuthentication{
+		SFTPKeyGeneratedByEtleap: &etleapKey,
+		Type:                     typ,
+	}
+}
+
+func CreateConnectionSFTPUpdateSFTPAuthenticationCustomKey(customKey SFTPCustomPrivateKey) ConnectionSFTPUpdateSFTPAuthentication {
+	typ := ConnectionSFTPUpdateSFTPAuthenticationTypeCustomKey
+
+	typStr := SFTPAuthenticationCustomKeySFTPAuthenticationType(typ)
+	customKey.Type = &typStr
+
+	return ConnectionSFTPUpdateSFTPAuthentication{
+		SFTPCustomPrivateKey: &customKey,
+		Type:                 typ,
+	}
+}
+
+func (u *ConnectionSFTPUpdateSFTPAuthentication) UnmarshalJSON(data []byte) error {
+
+	type discriminator struct {
+		Type string
+	}
+
+	dis := new(discriminator)
+	if err := json.Unmarshal(data, &dis); err != nil {
+		return fmt.Errorf("could not unmarshal discriminator: %w", err)
+	}
+
+	switch dis.Type {
+	case "PASSWORD":
+		sftpPasswordAuthentication := new(SFTPPasswordAuthentication)
+		if err := utils.UnmarshalJSON(data, &sftpPasswordAuthentication, "", true, true); err != nil {
+			return fmt.Errorf("could not unmarshal expected type: %w", err)
+		}
+
+		u.SFTPPasswordAuthentication = sftpPasswordAuthentication
+		u.Type = ConnectionSFTPUpdateSFTPAuthenticationTypePassword
+		return nil
+	case "ETLEAP_KEY":
+		sftpKeyGeneratedByEtleap := new(SFTPKeyGeneratedByEtleap)
+		if err := utils.UnmarshalJSON(data, &sftpKeyGeneratedByEtleap, "", true, true); err != nil {
+			return fmt.Errorf("could not unmarshal expected type: %w", err)
+		}
+
+		u.SFTPKeyGeneratedByEtleap = sftpKeyGeneratedByEtleap
+		u.Type = ConnectionSFTPUpdateSFTPAuthenticationTypeEtleapKey
+		return nil
+	case "CUSTOM_KEY":
+		sftpCustomPrivateKey := new(SFTPCustomPrivateKey)
+		if err := utils.UnmarshalJSON(data, &sftpCustomPrivateKey, "", true, true); err != nil {
+			return fmt.Errorf("could not unmarshal expected type: %w", err)
+		}
+
+		u.SFTPCustomPrivateKey = sftpCustomPrivateKey
+		u.Type = ConnectionSFTPUpdateSFTPAuthenticationTypeCustomKey
+		return nil
+	}
+
+	return errors.New("could not unmarshal into supported union types")
+}
+
+func (u ConnectionSFTPUpdateSFTPAuthentication) MarshalJSON() ([]byte, error) {
+	if u.SFTPPasswordAuthentication != nil {
+		return utils.MarshalJSON(u.SFTPPasswordAuthentication, "", true)
+	}
+
+	if u.SFTPKeyGeneratedByEtleap != nil {
+		return utils.MarshalJSON(u.SFTPKeyGeneratedByEtleap, "", true)
+	}
+
+	if u.SFTPCustomPrivateKey != nil {
+		return utils.MarshalJSON(u.SFTPCustomPrivateKey, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type: all fields are null")
+}
+
 type ConnectionSftpUpdate struct {
 	// The unique name of this connection.
 	Name *string                   `json:"name,omitempty"`
@@ -510,9 +791,12 @@ type ConnectionSftpUpdate struct {
 	Hostname *string `json:"hostname,omitempty"`
 	Port     *int64  `json:"port,omitempty"`
 	// The start directory for the user. Etleap will read any file or folders under this directory.
-	BaseDirectory *string `json:"baseDirectory,omitempty"`
-	Username      *string `json:"username,omitempty"`
-	// If set to `null`, Public Key Authentication will be used.
+	BaseDirectory  *string                                 `json:"baseDirectory,omitempty"`
+	Username       *string                                 `json:"username,omitempty"`
+	Authentication *ConnectionSFTPUpdateSFTPAuthentication `json:"authentication,omitempty"`
+	// Deprecated. Use `authentication` instead.
+	//
+	// Deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
 	Password *string `json:"password,omitempty"`
 	// ASCII-armored PGP private key used to decrypt PGP-encrypted files. If provided, Etleap will automatically decrypt any PGP-encrypted files before processing.
 	PgpSecretKey *string `json:"pgpSecretKey,omitempty"`
@@ -614,6 +898,34 @@ func (o *ConnectionSftpUpdate) GetUsername() *string {
 		return nil
 	}
 	return o.Username
+}
+
+func (o *ConnectionSftpUpdate) GetAuthentication() *ConnectionSFTPUpdateSFTPAuthentication {
+	if o == nil {
+		return nil
+	}
+	return o.Authentication
+}
+
+func (o *ConnectionSftpUpdate) GetAuthenticationPassword() *SFTPPasswordAuthentication {
+	if v := o.GetAuthentication(); v != nil {
+		return v.SFTPPasswordAuthentication
+	}
+	return nil
+}
+
+func (o *ConnectionSftpUpdate) GetAuthenticationEtleapKey() *SFTPKeyGeneratedByEtleap {
+	if v := o.GetAuthentication(); v != nil {
+		return v.SFTPKeyGeneratedByEtleap
+	}
+	return nil
+}
+
+func (o *ConnectionSftpUpdate) GetAuthenticationCustomKey() *SFTPCustomPrivateKey {
+	if v := o.GetAuthentication(); v != nil {
+		return v.SFTPCustomPrivateKey
+	}
+	return nil
 }
 
 func (o *ConnectionSftpUpdate) GetPassword() *string {

@@ -145,7 +145,7 @@ func (r *PipelineDataSource) Schema(ctx context.Context, req datasource.SchemaRe
 										},
 										"schema": schema.StringAttribute{
 											Computed:    true,
-											Description: `The schema in the destination that the tables will be created in. If this is not specified or set to ` + "`" + `null` + "`" + ` then the schema specified on the connection is used.`,
+											Description: `The Glue database in the destination that the tables will be created in.`,
 										},
 										"table": schema.StringAttribute{
 											Computed: true,

@@ -104,11 +104,76 @@ func (r *ConnectionSFTPResourceModel) ToSharedConnectionSftpInput() *shared.Conn
 	port := r.Port.ValueInt64()
 	baseDirectory := r.BaseDirectory.ValueString()
 	username := r.Username.ValueString()
-	password := new(string)
+	var authentication *shared.SftpAuthentication
+	if r.Authentication != nil {
+		var sftpAuthenticationPassword *shared.SftpAuthenticationPassword
+		if r.Authentication.Password != nil {
+			typeVar1 := new(shared.SftpAuthenticationPasswordType)
+			if !r.Authentication.Password.Type.IsUnknown() && !r.Authentication.Password.Type.IsNull() {
+				*typeVar1 = shared.SftpAuthenticationPasswordType(r.Authentication.Password.Type.ValueString())
+			} else {
+				typeVar1 = nil
+			}
+			password := r.Authentication.Password.Password.ValueString()
+			sftpAuthenticationPassword = &shared.SftpAuthenticationPassword{
+				Type:     typeVar1,
+				Password: password,
+			}
+		}
+		if sftpAuthenticationPassword != nil {
+			authentication = &shared.SftpAuthentication{
+				SftpAuthenticationPassword: sftpAuthenticationPassword,
+			}
+		}
+		var sftpAuthenticationEtleapKey *shared.SftpAuthenticationEtleapKey
+		if r.Authentication.EtleapKey != nil {
+			typeVar2 := new(shared.SftpAuthenticationEtleapKeyType)
+			if !r.Authentication.EtleapKey.Type.IsUnknown() && !r.Authentication.EtleapKey.Type.IsNull() {
+				*typeVar2 = shared.SftpAuthenticationEtleapKeyType(r.Authentication.EtleapKey.Type.ValueString())
+			} else {
+				typeVar2 = nil
+			}
+			sftpAuthenticationEtleapKey = &shared.SftpAuthenticationEtleapKey{
+				Type: typeVar2,
+			}
+		}
+		if sftpAuthenticationEtleapKey != nil {
+			authentication = &shared.SftpAuthentication{
+				SftpAuthenticationEtleapKey: sftpAuthenticationEtleapKey,
+			}
+		}
+		var sftpAuthenticationCustomKey *shared.SftpAuthenticationCustomKey
+		if r.Authentication.CustomKey != nil {
+			typeVar3 := new(shared.SftpAuthenticationCustomKeyType)
+			if !r.Authentication.CustomKey.Type.IsUnknown() && !r.Authentication.CustomKey.Type.IsNull() {
+				*typeVar3 = shared.SftpAuthenticationCustomKeyType(r.Authentication.CustomKey.Type.ValueString())
+			} else {
+				typeVar3 = nil
+			}
+			privateKey := r.Authentication.CustomKey.PrivateKey.ValueString()
+			privateKeyPassphrase := new(string)
+			if !r.Authentication.CustomKey.PrivateKeyPassphrase.IsUnknown() && !r.Authentication.CustomKey.PrivateKeyPassphrase.IsNull() {
+				*privateKeyPassphrase = r.Authentication.CustomKey.PrivateKeyPassphrase.ValueString()
+			} else {
+				privateKeyPassphrase = nil
+			}
+			sftpAuthenticationCustomKey = &shared.SftpAuthenticationCustomKey{
+				Type:                 typeVar3,
+				PrivateKey:           privateKey,
+				PrivateKeyPassphrase: privateKeyPassphrase,
+			}
+		}
+		if sftpAuthenticationCustomKey != nil {
+			authentication = &shared.SftpAuthentication{
+				SftpAuthenticationCustomKey: sftpAuthenticationCustomKey,
+			}
+		}
+	}
+	password1 := new(string)
 	if !r.Password.IsUnknown() && !r.Password.IsNull() {
-		*password = r.Password.ValueString()
+		*password1 = r.Password.ValueString()
 	} else {
-		password = nil
+		password1 = nil
 	}
 	pgpSecretKey := new(string)
 	if !r.PgpSecretKey.IsUnknown() && !r.PgpSecretKey.IsNull() {
@@ -124,7 +189,8 @@ func (r *ConnectionSFTPResourceModel) ToSharedConnectionSftpInput() *shared.Conn
 		Port:           port,
 		BaseDirectory:  baseDirectory,
 		Username:       username,
-		Password:       password,
+		Authentication: authentication,
+		Password:       password1,
 		PgpSecretKey:   pgpSecretKey,
 	}
 	return &out
@@ -132,6 +198,35 @@ func (r *ConnectionSFTPResourceModel) ToSharedConnectionSftpInput() *shared.Conn
 
 func (r *ConnectionSFTPResourceModel) RefreshFromSharedConnectionSftp(resp *shared.ConnectionSftp) {
 	r.Active = types.BoolValue(resp.Active)
+	if resp.Authentication == nil {
+		r.Authentication = nil
+	} else {
+		r.Authentication = &SftpAuthentication{}
+		if resp.Authentication.SftpAuthenticationCustomKeyOutput != nil {
+			r.Authentication.CustomKey = &SFTPCustomPrivateKey{}
+			if resp.Authentication.SftpAuthenticationCustomKeyOutput.Type != nil {
+				r.Authentication.CustomKey.Type = types.StringValue(string(*resp.Authentication.SftpAuthenticationCustomKeyOutput.Type))
+			} else {
+				r.Authentication.CustomKey.Type = types.StringNull()
+			}
+		}
+		if resp.Authentication.SftpAuthenticationEtleapKey != nil {
+			r.Authentication.EtleapKey = &SFTPKeyGeneratedByEtleap{}
+			if resp.Authentication.SftpAuthenticationEtleapKey.Type != nil {
+				r.Authentication.EtleapKey.Type = types.StringValue(string(*resp.Authentication.SftpAuthenticationEtleapKey.Type))
+			} else {
+				r.Authentication.EtleapKey.Type = types.StringNull()
+			}
+		}
+		if resp.Authentication.SftpAuthenticationPasswordOutput != nil {
+			r.Authentication.Password = &SftpAuthenticationPassword{}
+			if resp.Authentication.SftpAuthenticationPasswordOutput.Type != nil {
+				r.Authentication.Password.Type = types.StringValue(string(*resp.Authentication.SftpAuthenticationPasswordOutput.Type))
+			} else {
+				r.Authentication.Password.Type = types.StringNull()
+			}
+		}
+	}
 	r.BaseDirectory = types.StringValue(resp.BaseDirectory)
 	r.CreateDate = types.StringValue(resp.CreateDate.Format(time.RFC3339Nano))
 	if len(r.DefaultUpdateSchedule) > len(resp.DefaultUpdateSchedule) {
@@ -365,11 +460,76 @@ func (r *ConnectionSFTPResourceModel) ToSharedConnectionSftpUpdate() *shared.Con
 	} else {
 		username = nil
 	}
-	password := new(string)
+	var authentication *shared.ConnectionSFTPUpdateSFTPAuthentication
+	if r.Authentication != nil {
+		var sftpPasswordAuthentication *shared.SFTPPasswordAuthentication
+		if r.Authentication.Password != nil {
+			typeVar1 := new(shared.SFTPAuthenticationType)
+			if !r.Authentication.Password.Type.IsUnknown() && !r.Authentication.Password.Type.IsNull() {
+				*typeVar1 = shared.SFTPAuthenticationType(r.Authentication.Password.Type.ValueString())
+			} else {
+				typeVar1 = nil
+			}
+			password := r.Authentication.Password.Password.ValueString()
+			sftpPasswordAuthentication = &shared.SFTPPasswordAuthentication{
+				Type:     typeVar1,
+				Password: password,
+			}
+		}
+		if sftpPasswordAuthentication != nil {
+			authentication = &shared.ConnectionSFTPUpdateSFTPAuthentication{
+				SFTPPasswordAuthentication: sftpPasswordAuthentication,
+			}
+		}
+		var sftpKeyGeneratedByEtleap *shared.SFTPKeyGeneratedByEtleap
+		if r.Authentication.EtleapKey != nil {
+			typeVar2 := new(shared.SFTPAuthenticationEtleapKeySFTPAuthenticationType)
+			if !r.Authentication.EtleapKey.Type.IsUnknown() && !r.Authentication.EtleapKey.Type.IsNull() {
+				*typeVar2 = shared.SFTPAuthenticationEtleapKeySFTPAuthenticationType(r.Authentication.EtleapKey.Type.ValueString())
+			} else {
+				typeVar2 = nil
+			}
+			sftpKeyGeneratedByEtleap = &shared.SFTPKeyGeneratedByEtleap{
+				Type: typeVar2,
+			}
+		}
+		if sftpKeyGeneratedByEtleap != nil {
+			authentication = &shared.ConnectionSFTPUpdateSFTPAuthentication{
+				SFTPKeyGeneratedByEtleap: sftpKeyGeneratedByEtleap,
+			}
+		}
+		var sftpCustomPrivateKey *shared.SFTPCustomPrivateKey
+		if r.Authentication.CustomKey != nil {
+			typeVar3 := new(shared.SFTPAuthenticationCustomKeySFTPAuthenticationType)
+			if !r.Authentication.CustomKey.Type.IsUnknown() && !r.Authentication.CustomKey.Type.IsNull() {
+				*typeVar3 = shared.SFTPAuthenticationCustomKeySFTPAuthenticationType(r.Authentication.CustomKey.Type.ValueString())
+			} else {
+				typeVar3 = nil
+			}
+			privateKey := r.Authentication.CustomKey.PrivateKey.ValueString()
+			privateKeyPassphrase := new(string)
+			if !r.Authentication.CustomKey.PrivateKeyPassphrase.IsUnknown() && !r.Authentication.CustomKey.PrivateKeyPassphrase.IsNull() {
+				*privateKeyPassphrase = r.Authentication.CustomKey.PrivateKeyPassphrase.ValueString()
+			} else {
+				privateKeyPassphrase = nil
+			}
+			sftpCustomPrivateKey = &shared.SFTPCustomPrivateKey{
+				Type:                 typeVar3,
+				PrivateKey:           privateKey,
+				PrivateKeyPassphrase: privateKeyPassphrase,
+			}
+		}
+		if sftpCustomPrivateKey != nil {
+			authentication = &shared.ConnectionSFTPUpdateSFTPAuthentication{
+				SFTPCustomPrivateKey: sftpCustomPrivateKey,
+			}
+		}
+	}
+	password1 := new(string)
 	if !r.Password.IsUnknown() && !r.Password.IsNull() {
-		*password = r.Password.ValueString()
+		*password1 = r.Password.ValueString()
 	} else {
-		password = nil
+		password1 = nil
 	}
 	pgpSecretKey := new(string)
 	if !r.PgpSecretKey.IsUnknown() && !r.PgpSecretKey.IsNull() {
@@ -386,7 +546,8 @@ func (r *ConnectionSFTPResourceModel) ToSharedConnectionSftpUpdate() *shared.Con
 		Port:           port,
 		BaseDirectory:  baseDirectory,
 		Username:       username,
-		Password:       password,
+		Authentication: authentication,
+		Password:       password1,
 		PgpSecretKey:   pgpSecretKey,
 	}
 	return &out

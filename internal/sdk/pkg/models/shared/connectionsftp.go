@@ -626,6 +626,8 @@ type ConnectionSftp struct {
 	// The start directory for the user. Etleap will read any file or folders under this directory.
 	BaseDirectory string `json:"baseDirectory"`
 	Username      string `json:"username"`
+	// How Etleap authenticates with the SFTP server. On update, omit it to keep the current method and secrets.
+	Authentication *SftpAuthenticationOutput `json:"authentication,omitempty"`
 	// Set to `true` if this connection is using Public Key Authentication instead of password authentication.
 	UsePublicKeyAuthentication *bool `json:"usePublicKeyAuthentication,omitempty"`
 }
@@ -767,6 +769,34 @@ func (o *ConnectionSftp) GetUsername() string {
 	return o.Username
 }
 
+func (o *ConnectionSftp) GetAuthentication() *SftpAuthenticationOutput {
+	if o == nil {
+		return nil
+	}
+	return o.Authentication
+}
+
+func (o *ConnectionSftp) GetAuthenticationPassword() *SftpAuthenticationPasswordOutput {
+	if v := o.GetAuthentication(); v != nil {
+		return v.SftpAuthenticationPasswordOutput
+	}
+	return nil
+}
+
+func (o *ConnectionSftp) GetAuthenticationEtleapKey() *SftpAuthenticationEtleapKey {
+	if v := o.GetAuthentication(); v != nil {
+		return v.SftpAuthenticationEtleapKey
+	}
+	return nil
+}
+
+func (o *ConnectionSftp) GetAuthenticationCustomKey() *SftpAuthenticationCustomKeyOutput {
+	if v := o.GetAuthentication(); v != nil {
+		return v.SftpAuthenticationCustomKeyOutput
+	}
+	return nil
+}
+
 func (o *ConnectionSftp) GetUsePublicKeyAuthentication() *bool {
 	if o == nil {
 		return nil
@@ -786,7 +816,11 @@ type ConnectionSftpInput struct {
 	// The start directory for the user. Etleap will read any file or folders under this directory.
 	BaseDirectory string `json:"baseDirectory"`
 	Username      string `json:"username"`
-	// If set to `null`, Public Key Authentication will be used.
+	// How Etleap authenticates with the SFTP server. On update, omit it to keep the current method and secrets.
+	Authentication *SftpAuthentication `json:"authentication,omitempty"`
+	// Deprecated. Use `authentication` instead.
+	//
+	// Deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
 	Password *string `json:"password,omitempty"`
 	// ASCII-armored PGP private key used to decrypt PGP-encrypted files. If provided, Etleap will automatically decrypt any PGP-encrypted files before processing.
 	PgpSecretKey *string `json:"pgpSecretKey,omitempty"`
@@ -881,6 +915,34 @@ func (o *ConnectionSftpInput) GetUsername() string {
 		return ""
 	}
 	return o.Username
+}
+
+func (o *ConnectionSftpInput) GetAuthentication() *SftpAuthentication {
+	if o == nil {
+		return nil
+	}
+	return o.Authentication
+}
+
+func (o *ConnectionSftpInput) GetAuthenticationPassword() *SftpAuthenticationPassword {
+	if v := o.GetAuthentication(); v != nil {
+		return v.SftpAuthenticationPassword
+	}
+	return nil
+}
+
+func (o *ConnectionSftpInput) GetAuthenticationEtleapKey() *SftpAuthenticationEtleapKey {
+	if v := o.GetAuthentication(); v != nil {
+		return v.SftpAuthenticationEtleapKey
+	}
+	return nil
+}
+
+func (o *ConnectionSftpInput) GetAuthenticationCustomKey() *SftpAuthenticationCustomKey {
+	if v := o.GetAuthentication(); v != nil {
+		return v.SftpAuthenticationCustomKey
+	}
+	return nil
 }
 
 func (o *ConnectionSftpInput) GetPassword() *string {

@@ -714,7 +714,7 @@ func (s *Connection) UpdateConnectionGrantPrivilege(ctx context.Context, request
 }
 
 // GetPrimaryKeyOverrides - Get all primary key overrides for a connection
-// Get all primary key overrides for a connection.
+// Get all primary key overrides for a connection. A table can have several overrides, so the same schema and table can appear more than once.
 func (s *Connection) GetPrimaryKeyOverrides(ctx context.Context, request operations.GetPrimaryKeyOverridesRequest) (*operations.GetPrimaryKeyOverridesResponse, error) {
 	baseURL := utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
 	url, err := utils.GenerateURL(ctx, baseURL, "/connections/{id}/primary-key-overrides", request, nil)
@@ -787,9 +787,101 @@ func (s *Connection) GetPrimaryKeyOverrides(ctx context.Context, request operati
 	return res, nil
 }
 
-// GetPrimaryKeyOverride - Get primary key override for a table
-// Get primary key override for a table.
-func (s *Connection) GetPrimaryKeyOverride(ctx context.Context, request operations.GetPrimaryKeyOverrideRequest) (*operations.GetPrimaryKeyOverrideResponse, error) {
+// AddPrimaryKeyOverride - Add a primary key override to a table
+// Add a primary key override to a table. The table keeps its own keys and its other overrides. Any user who can create pipelines and can view the connection can add an override.
+func (s *Connection) AddPrimaryKeyOverride(ctx context.Context, request operations.AddPrimaryKeyOverrideRequest) (*operations.AddPrimaryKeyOverrideResponse, error) {
+	baseURL := utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
+	url, err := utils.GenerateURL(ctx, baseURL, "/connections/{id}/primary-key-overrides", request, nil)
+	if err != nil {
+		return nil, fmt.Errorf("error generating URL: %w", err)
+	}
+
+	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "PrimaryKeyOverrideInput", "json", `request:"mediaType=application/json"`)
+	if err != nil {
+		return nil, fmt.Errorf("error serializing request body: %w", err)
+	}
+	if bodyReader == nil {
+		return nil, fmt.Errorf("request body is required")
+	}
+
+	debugBody := bytes.NewBuffer([]byte{})
+	debugReader := io.TeeReader(bodyReader, debugBody)
+
+	req, err := http.NewRequestWithContext(ctx, "POST", url, debugReader)
+	if err != nil {
+		return nil, fmt.Errorf("error creating request: %w", err)
+	}
+	req.Header.Set("Accept", "application/json")
+	req.Header.Set("user-agent", s.sdkConfiguration.UserAgent)
+
+	req.Header.Set("Content-Type", reqContentType)
+
+	client := s.sdkConfiguration.SecurityClient
+
+	httpRes, err := client.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("error sending request: %w", err)
+	}
+	if httpRes == nil {
+		return nil, fmt.Errorf("error sending request: no response")
+	}
+
+	rawBody, err := io.ReadAll(httpRes.Body)
+	if err != nil {
+		return nil, fmt.Errorf("error reading response body: %w", err)
+	}
+	httpRes.Request.Body = io.NopCloser(debugBody)
+	httpRes.Body.Close()
+	httpRes.Body = io.NopCloser(bytes.NewBuffer(rawBody))
+
+	contentType := httpRes.Header.Get("Content-Type")
+
+	res := &operations.AddPrimaryKeyOverrideResponse{
+		StatusCode:  httpRes.StatusCode,
+		ContentType: contentType,
+		RawResponse: httpRes,
+	}
+	switch {
+	case httpRes.StatusCode == 200:
+		switch {
+		case utils.MatchContentType(contentType, `application/json`):
+			var out shared.PrimaryKeyOverride
+			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
+				return nil, err
+			}
+
+			res.PrimaryKeyOverride = &out
+		default:
+			return nil, sdkerrors.NewSDKError(fmt.Sprintf("unknown content-type received: %s", contentType), httpRes.StatusCode, string(rawBody), httpRes)
+		}
+	case httpRes.StatusCode == 400:
+		fallthrough
+	case httpRes.StatusCode == 403:
+		fallthrough
+	case httpRes.StatusCode == 404:
+		fallthrough
+	case httpRes.StatusCode == 409:
+		switch {
+		case utils.MatchContentType(contentType, `application/json`):
+			var out shared.Errors
+			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
+				return nil, err
+			}
+
+			res.Errors = &out
+		default:
+			return nil, sdkerrors.NewSDKError(fmt.Sprintf("unknown content-type received: %s", contentType), httpRes.StatusCode, string(rawBody), httpRes)
+		}
+	}
+
+	return res, nil
+}
+
+// GetPrimaryKeyOverrideForTable - Get the primary key override for a table (deprecated)
+// Deprecated: a table can have several overrides, so use `/connections/{id}/primary-key-overrides` and `/connections/{id}/primary-key-overrides/{overrideId}` instead. Returns the table's override when it has one, and 409 when it has several. This path will be removed in a future API version.
+//
+// Deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
+func (s *Connection) GetPrimaryKeyOverrideForTable(ctx context.Context, request operations.GetPrimaryKeyOverrideForTableRequest) (*operations.GetPrimaryKeyOverrideForTableResponse, error) {
 	baseURL := utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
 	url, err := utils.GenerateURL(ctx, baseURL, "/connections/{id}/primary-key-overrides/{schema}/{table}", request, nil)
 	if err != nil {
@@ -822,7 +914,7 @@ func (s *Connection) GetPrimaryKeyOverride(ctx context.Context, request operatio
 
 	contentType := httpRes.Header.Get("Content-Type")
 
-	res := &operations.GetPrimaryKeyOverrideResponse{
+	res := &operations.GetPrimaryKeyOverrideForTableResponse{
 		StatusCode:  httpRes.StatusCode,
 		ContentType: contentType,
 		RawResponse: httpRes,
@@ -845,6 +937,8 @@ func (s *Connection) GetPrimaryKeyOverride(ctx context.Context, request operatio
 	case httpRes.StatusCode == 403:
 		fallthrough
 	case httpRes.StatusCode == 404:
+		fallthrough
+	case httpRes.StatusCode == 409:
 		switch {
 		case utils.MatchContentType(contentType, `application/json`):
 			var out shared.Errors
@@ -861,9 +955,11 @@ func (s *Connection) GetPrimaryKeyOverride(ctx context.Context, request operatio
 	return res, nil
 }
 
-// RemovePrimaryKeyOverride - Remove primary key override for a table
-// Remove primary key override for a table.
-func (s *Connection) RemovePrimaryKeyOverride(ctx context.Context, request operations.RemovePrimaryKeyOverrideRequest) (*operations.RemovePrimaryKeyOverrideResponse, error) {
+// RemovePrimaryKeyOverrideForTable - Remove the primary key override for a table (deprecated)
+// Deprecated: use `DELETE /connections/{id}/primary-key-overrides/{overrideId}` instead. Removes the table's override when it has one, and returns 409 when it has several. This path will be removed in a future API version.
+//
+// Deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
+func (s *Connection) RemovePrimaryKeyOverrideForTable(ctx context.Context, request operations.RemovePrimaryKeyOverrideForTableRequest) (*operations.RemovePrimaryKeyOverrideForTableResponse, error) {
 	baseURL := utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
 	url, err := utils.GenerateURL(ctx, baseURL, "/connections/{id}/primary-key-overrides/{schema}/{table}", request, nil)
 	if err != nil {
@@ -896,7 +992,7 @@ func (s *Connection) RemovePrimaryKeyOverride(ctx context.Context, request opera
 
 	contentType := httpRes.Header.Get("Content-Type")
 
-	res := &operations.RemovePrimaryKeyOverrideResponse{
+	res := &operations.RemovePrimaryKeyOverrideForTableResponse{
 		StatusCode:  httpRes.StatusCode,
 		ContentType: contentType,
 		RawResponse: httpRes,
@@ -926,8 +1022,10 @@ func (s *Connection) RemovePrimaryKeyOverride(ctx context.Context, request opera
 	return res, nil
 }
 
-// UpdatePrimaryKey - Update primary key for a table
-// Override primary keys for a table.
+// UpdatePrimaryKey - Update the primary key override for a table (deprecated)
+// Deprecated: use `POST /connections/{id}/primary-key-overrides` to add an override and `PUT /connections/{id}/primary-key-overrides/{overrideId}` to change one. Adds the override when the table has none, replaces it when the table has one, and returns 409 when the table has several. This path will be removed in a future API version.
+//
+// Deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Connection) UpdatePrimaryKey(ctx context.Context, request operations.UpdatePrimaryKeyRequest) (*operations.UpdatePrimaryKeyResponse, error) {
 	baseURL := utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
 	url, err := utils.GenerateURL(ctx, baseURL, "/connections/{id}/primary-key-overrides/{schema}/{table}", request, nil)
@@ -1390,6 +1488,235 @@ func (s *Connection) DeleteUserDefinedAPIEntity(ctx context.Context, request ope
 	contentType := httpRes.Header.Get("Content-Type")
 
 	res := &operations.DeleteUserDefinedAPIEntityResponse{
+		StatusCode:  httpRes.StatusCode,
+		ContentType: contentType,
+		RawResponse: httpRes,
+	}
+	switch {
+	case httpRes.StatusCode == 204:
+	case httpRes.StatusCode == 400:
+		fallthrough
+	case httpRes.StatusCode == 403:
+		fallthrough
+	case httpRes.StatusCode == 404:
+		fallthrough
+	case httpRes.StatusCode == 409:
+		switch {
+		case utils.MatchContentType(contentType, `application/json`):
+			var out shared.Errors
+			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
+				return nil, err
+			}
+
+			res.Errors = &out
+		default:
+			return nil, sdkerrors.NewSDKError(fmt.Sprintf("unknown content-type received: %s", contentType), httpRes.StatusCode, string(rawBody), httpRes)
+		}
+	}
+
+	return res, nil
+}
+
+// GetPrimaryKeyOverride - Get a primary key override
+// Get a primary key override by its id.
+func (s *Connection) GetPrimaryKeyOverride(ctx context.Context, request operations.GetPrimaryKeyOverrideRequest) (*operations.GetPrimaryKeyOverrideResponse, error) {
+	baseURL := utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
+	url, err := utils.GenerateURL(ctx, baseURL, "/connections/{id}/primary-key-overrides/{overrideId}", request, nil)
+	if err != nil {
+		return nil, fmt.Errorf("error generating URL: %w", err)
+	}
+
+	req, err := http.NewRequestWithContext(ctx, "GET", url, nil)
+	if err != nil {
+		return nil, fmt.Errorf("error creating request: %w", err)
+	}
+	req.Header.Set("Accept", "application/json")
+	req.Header.Set("user-agent", s.sdkConfiguration.UserAgent)
+
+	client := s.sdkConfiguration.SecurityClient
+
+	httpRes, err := client.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("error sending request: %w", err)
+	}
+	if httpRes == nil {
+		return nil, fmt.Errorf("error sending request: no response")
+	}
+
+	rawBody, err := io.ReadAll(httpRes.Body)
+	if err != nil {
+		return nil, fmt.Errorf("error reading response body: %w", err)
+	}
+	httpRes.Body.Close()
+	httpRes.Body = io.NopCloser(bytes.NewBuffer(rawBody))
+
+	contentType := httpRes.Header.Get("Content-Type")
+
+	res := &operations.GetPrimaryKeyOverrideResponse{
+		StatusCode:  httpRes.StatusCode,
+		ContentType: contentType,
+		RawResponse: httpRes,
+	}
+	switch {
+	case httpRes.StatusCode == 200:
+		switch {
+		case utils.MatchContentType(contentType, `application/json`):
+			var out shared.PrimaryKeyOverride
+			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
+				return nil, err
+			}
+
+			res.PrimaryKeyOverride = &out
+		default:
+			return nil, sdkerrors.NewSDKError(fmt.Sprintf("unknown content-type received: %s", contentType), httpRes.StatusCode, string(rawBody), httpRes)
+		}
+	case httpRes.StatusCode == 400:
+		fallthrough
+	case httpRes.StatusCode == 403:
+		fallthrough
+	case httpRes.StatusCode == 404:
+		switch {
+		case utils.MatchContentType(contentType, `application/json`):
+			var out shared.Errors
+			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
+				return nil, err
+			}
+
+			res.Errors = &out
+		default:
+			return nil, sdkerrors.NewSDKError(fmt.Sprintf("unknown content-type received: %s", contentType), httpRes.StatusCode, string(rawBody), httpRes)
+		}
+	}
+
+	return res, nil
+}
+
+// UpdatePrimaryKeyOverride - Update a primary key override
+// Replace the columns of a primary key override. The table's other overrides are not changed. An override that a pipeline uses cannot be changed.
+func (s *Connection) UpdatePrimaryKeyOverride(ctx context.Context, request operations.UpdatePrimaryKeyOverrideRequest) (*operations.UpdatePrimaryKeyOverrideResponse, error) {
+	baseURL := utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
+	url, err := utils.GenerateURL(ctx, baseURL, "/connections/{id}/primary-key-overrides/{overrideId}", request, nil)
+	if err != nil {
+		return nil, fmt.Errorf("error generating URL: %w", err)
+	}
+
+	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "RequestBody", "json", `request:"mediaType=application/json"`)
+	if err != nil {
+		return nil, fmt.Errorf("error serializing request body: %w", err)
+	}
+	if bodyReader == nil {
+		return nil, fmt.Errorf("request body is required")
+	}
+
+	debugBody := bytes.NewBuffer([]byte{})
+	debugReader := io.TeeReader(bodyReader, debugBody)
+
+	req, err := http.NewRequestWithContext(ctx, "PUT", url, debugReader)
+	if err != nil {
+		return nil, fmt.Errorf("error creating request: %w", err)
+	}
+	req.Header.Set("Accept", "application/json")
+	req.Header.Set("user-agent", s.sdkConfiguration.UserAgent)
+
+	req.Header.Set("Content-Type", reqContentType)
+
+	client := s.sdkConfiguration.SecurityClient
+
+	httpRes, err := client.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("error sending request: %w", err)
+	}
+	if httpRes == nil {
+		return nil, fmt.Errorf("error sending request: no response")
+	}
+
+	rawBody, err := io.ReadAll(httpRes.Body)
+	if err != nil {
+		return nil, fmt.Errorf("error reading response body: %w", err)
+	}
+	httpRes.Request.Body = io.NopCloser(debugBody)
+	httpRes.Body.Close()
+	httpRes.Body = io.NopCloser(bytes.NewBuffer(rawBody))
+
+	contentType := httpRes.Header.Get("Content-Type")
+
+	res := &operations.UpdatePrimaryKeyOverrideResponse{
+		StatusCode:  httpRes.StatusCode,
+		ContentType: contentType,
+		RawResponse: httpRes,
+	}
+	switch {
+	case httpRes.StatusCode == 200:
+		switch {
+		case utils.MatchContentType(contentType, `application/json`):
+			var out shared.PrimaryKeyOverride
+			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
+				return nil, err
+			}
+
+			res.PrimaryKeyOverride = &out
+		default:
+			return nil, sdkerrors.NewSDKError(fmt.Sprintf("unknown content-type received: %s", contentType), httpRes.StatusCode, string(rawBody), httpRes)
+		}
+	case httpRes.StatusCode == 400:
+		fallthrough
+	case httpRes.StatusCode == 403:
+		fallthrough
+	case httpRes.StatusCode == 404:
+		fallthrough
+	case httpRes.StatusCode == 409:
+		switch {
+		case utils.MatchContentType(contentType, `application/json`):
+			var out shared.Errors
+			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
+				return nil, err
+			}
+
+			res.Errors = &out
+		default:
+			return nil, sdkerrors.NewSDKError(fmt.Sprintf("unknown content-type received: %s", contentType), httpRes.StatusCode, string(rawBody), httpRes)
+		}
+	}
+
+	return res, nil
+}
+
+// RemovePrimaryKeyOverride - Remove a primary key override
+// Remove a primary key override. The table's other overrides are not changed. An override that a pipeline uses cannot be removed.
+func (s *Connection) RemovePrimaryKeyOverride(ctx context.Context, request operations.RemovePrimaryKeyOverrideRequest) (*operations.RemovePrimaryKeyOverrideResponse, error) {
+	baseURL := utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
+	url, err := utils.GenerateURL(ctx, baseURL, "/connections/{id}/primary-key-overrides/{overrideId}", request, nil)
+	if err != nil {
+		return nil, fmt.Errorf("error generating URL: %w", err)
+	}
+
+	req, err := http.NewRequestWithContext(ctx, "DELETE", url, nil)
+	if err != nil {
+		return nil, fmt.Errorf("error creating request: %w", err)
+	}
+	req.Header.Set("Accept", "application/json")
+	req.Header.Set("user-agent", s.sdkConfiguration.UserAgent)
+
+	client := s.sdkConfiguration.SecurityClient
+
+	httpRes, err := client.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("error sending request: %w", err)
+	}
+	if httpRes == nil {
+		return nil, fmt.Errorf("error sending request: no response")
+	}
+
+	rawBody, err := io.ReadAll(httpRes.Body)
+	if err != nil {
+		return nil, fmt.Errorf("error reading response body: %w", err)
+	}
+	httpRes.Body.Close()
+	httpRes.Body = io.NopCloser(bytes.NewBuffer(rawBody))
+
+	contentType := httpRes.Header.Get("Content-Type")
+
+	res := &operations.RemovePrimaryKeyOverrideResponse{
 		StatusCode:  httpRes.StatusCode,
 		ContentType: contentType,
 		RawResponse: httpRes,

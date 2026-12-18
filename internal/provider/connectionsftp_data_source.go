@@ -28,19 +28,20 @@ type ConnectionSFTPDataSource struct {
 
 // ConnectionSFTPDataSourceModel describes the data model.
 type ConnectionSFTPDataSourceModel struct {
-	Active                     types.Bool              `tfsdk:"active"`
-	BaseDirectory              types.String            `tfsdk:"base_directory"`
-	CreateDate                 types.String            `tfsdk:"create_date"`
-	DefaultUpdateSchedule      []DefaultUpdateSchedule `tfsdk:"default_update_schedule"`
-	Hostname                   types.String            `tfsdk:"hostname"`
-	ID                         types.String            `tfsdk:"id"`
-	Name                       types.String            `tfsdk:"name"`
-	Port                       types.Int64             `tfsdk:"port"`
-	Status                     types.String            `tfsdk:"status"`
-	Type                       types.String            `tfsdk:"type"`
-	UpdateSchedule             *UpdateScheduleTypes    `tfsdk:"update_schedule"`
-	UsePublicKeyAuthentication types.Bool              `tfsdk:"use_public_key_authentication"`
-	Username                   types.String            `tfsdk:"username"`
+	Active                     types.Bool                `tfsdk:"active"`
+	Authentication             *SftpAuthenticationOutput `tfsdk:"authentication"`
+	BaseDirectory              types.String              `tfsdk:"base_directory"`
+	CreateDate                 types.String              `tfsdk:"create_date"`
+	DefaultUpdateSchedule      []DefaultUpdateSchedule   `tfsdk:"default_update_schedule"`
+	Hostname                   types.String              `tfsdk:"hostname"`
+	ID                         types.String              `tfsdk:"id"`
+	Name                       types.String              `tfsdk:"name"`
+	Port                       types.Int64               `tfsdk:"port"`
+	Status                     types.String              `tfsdk:"status"`
+	Type                       types.String              `tfsdk:"type"`
+	UpdateSchedule             *UpdateScheduleTypes      `tfsdk:"update_schedule"`
+	UsePublicKeyAuthentication types.Bool                `tfsdk:"use_public_key_authentication"`
+	Username                   types.String              `tfsdk:"username"`
 }
 
 // Metadata returns the data source type name.
@@ -57,6 +58,42 @@ func (r *ConnectionSFTPDataSource) Schema(ctx context.Context, req datasource.Sc
 			"active": schema.BoolAttribute{
 				Computed:    true,
 				Description: `Whether this connection has been marked as active.`,
+			},
+			"authentication": schema.SingleNestedAttribute{
+				Computed: true,
+				Attributes: map[string]schema.Attribute{
+					"custom_key": schema.SingleNestedAttribute{
+						Computed: true,
+						Attributes: map[string]schema.Attribute{
+							"type": schema.StringAttribute{
+								Computed:    true,
+								Description: `must be one of ["CUSTOM_KEY"]`,
+							},
+						},
+						Description: `Etleap uses your own private key from your SFTP provider.`,
+					},
+					"etleap_key": schema.SingleNestedAttribute{
+						Computed: true,
+						Attributes: map[string]schema.Attribute{
+							"type": schema.StringAttribute{
+								Computed:    true,
+								Description: `must be one of ["ETLEAP_KEY"]`,
+							},
+						},
+						Description: `Etleap uses a key pair that Etleap creates. Add the Etleap public key of the user that sets up the connection to the SFTP user's ` + "`" + `authorized_keys` + "`" + ` file.`,
+					},
+					"password": schema.SingleNestedAttribute{
+						Computed: true,
+						Attributes: map[string]schema.Attribute{
+							"type": schema.StringAttribute{
+								Computed:    true,
+								Description: `must be one of ["PASSWORD"]`,
+							},
+						},
+						Description: `Etleap uses the password of your SFTP user.`,
+					},
+				},
+				Description: `How Etleap authenticates with the SFTP server. On update, omit it to keep the current method and secrets.`,
 			},
 			"base_directory": schema.StringAttribute{
 				Computed:    true,

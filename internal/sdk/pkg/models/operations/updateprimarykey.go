@@ -54,7 +54,7 @@ type UpdatePrimaryKeyResponse struct {
 	RawResponse *http.Response
 	// OK.
 	PrimaryKeyOverride *shared.PrimaryKeyOverride
-	// Bad Request
+	// Bad Request. The connection is not a database connection, the table does not exist, the list of columns is empty or has a column more than one time, a column is not on the table, or the table already has a key or an override with these columns.
 	Errors *shared.Errors
 }
 

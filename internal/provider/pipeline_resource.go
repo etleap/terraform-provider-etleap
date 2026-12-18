@@ -244,8 +244,8 @@ func (r *PipelineResource) Schema(ctx context.Context, req resource.SchemaReques
 								PlanModifiers: []planmodifier.String{
 									stringplanmodifier.RequiresReplaceIfConfigured(),
 								},
-								Optional:    true,
-								Description: `The schema in the destination that the tables will be created in. If this is not specified or set to ` + "`" + `null` + "`" + ` then the schema specified on the connection is used. Requires replacement if changed. `,
+								Required:    true,
+								Description: `The Glue database in the destination that the tables will be created in. Requires replacement if changed. `,
 							},
 							"table": schema.StringAttribute{
 								PlanModifiers: []planmodifier.String{
@@ -793,7 +793,7 @@ func (r *PipelineResource) Schema(ctx context.Context, req resource.SchemaReques
 											PlanModifiers: []planmodifier.String{
 												speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 											},
-											Description: `The schema in the destination that the tables will be created in. If this is not specified or set to ` + "`" + `null` + "`" + ` then the schema specified on the connection is used.`,
+											Description: `The Glue database in the destination that the tables will be created in.`,
 										},
 										"table": schema.StringAttribute{
 											Computed: true,

@@ -1,12 +1,12 @@
 lockVersion: 2.0.0
 id: 7ebb3741-2ac6-4c7d-96db-cce06c3d2bb5
 management:
-  docChecksum: daf480efea92265fadac5552fa7a557e
-  docVersion: 2.14.12
+  docChecksum: 73343ae83edd0d955505c0c2d80aaab7
+  docVersion: 2.15.1
   speakeasyVersion: internal
   generationVersion: 2.248.6
-  releaseVersion: 0.8.7
-  configChecksum: 3d9354cd37f32c45c5c70a0253607044
+  releaseVersion: 0.9.0
+  configChecksum: 1b8076242bfccc89060214341f1849ff
 features:
   terraform:
     constsAndDefaults: 0.1.2
@@ -123,14 +123,18 @@ generatedFiles:
   - internal/sdk/pkg/models/operations/removeaccesstoconnection.go
   - internal/sdk/pkg/models/operations/updateconnectiongrantprivilege.go
   - internal/sdk/pkg/models/operations/getprimarykeyoverrides.go
-  - internal/sdk/pkg/models/operations/getprimarykeyoverride.go
-  - internal/sdk/pkg/models/operations/removeprimarykeyoverride.go
+  - internal/sdk/pkg/models/operations/addprimarykeyoverride.go
+  - internal/sdk/pkg/models/operations/getprimarykeyoverridefortable.go
+  - internal/sdk/pkg/models/operations/removeprimarykeyoverridefortable.go
   - internal/sdk/pkg/models/operations/updateprimarykey.go
   - internal/sdk/pkg/models/operations/initiateoauth2.go
   - internal/sdk/pkg/models/operations/restartcdcprocess.go
   - internal/sdk/pkg/models/operations/adduserdefinedapientity.go
   - internal/sdk/pkg/models/operations/updateuserdefinedapientity.go
   - internal/sdk/pkg/models/operations/deleteuserdefinedapientity.go
+  - internal/sdk/pkg/models/operations/getprimarykeyoverride.go
+  - internal/sdk/pkg/models/operations/updateprimarykeyoverride.go
+  - internal/sdk/pkg/models/operations/removeprimarykeyoverride.go
   - internal/sdk/pkg/models/operations/updateactivecampaignconnection.go
   - internal/sdk/pkg/models/operations/getactivecampaignconnection.go
   - internal/sdk/pkg/models/operations/deleteactivecampaignconnection.go
@@ -866,6 +870,8 @@ generatedFiles:
   - internal/sdk/pkg/models/shared/grantprivilege.go
   - internal/sdk/pkg/models/shared/primarykeyoverridesoutput.go
   - internal/sdk/pkg/models/shared/primarykeyoverride.go
+  - internal/sdk/pkg/models/shared/primarykeyoverridepipeline.go
+  - internal/sdk/pkg/models/shared/primarykeyoverrideinput.go
   - internal/sdk/pkg/models/shared/oauth2connectiontype.go
   - internal/sdk/pkg/models/shared/cdcrestarts.go
   - internal/sdk/pkg/models/shared/userdefinedapientity.go
@@ -985,6 +991,10 @@ generatedFiles:
   - internal/sdk/pkg/models/shared/connectionsapodataupdate.go
   - internal/sdk/pkg/models/shared/connectionseismicupdate.go
   - internal/sdk/pkg/models/shared/connectionservicenowupdate.go
+  - internal/sdk/pkg/models/shared/sftpauthenticationoutput.go
+  - internal/sdk/pkg/models/shared/sftpauthenticationpasswordoutput.go
+  - internal/sdk/pkg/models/shared/sftpauthenticationetleapkey.go
+  - internal/sdk/pkg/models/shared/sftpauthenticationcustomkeyoutput.go
   - internal/sdk/pkg/models/shared/connectionsftpupdate.go
   - internal/sdk/pkg/models/shared/connectionsharepointupdate.go
   - internal/sdk/pkg/models/shared/connectionshopifyupdate.go
@@ -1108,6 +1118,7 @@ generatedFiles:
   - internal/sdk/pkg/models/shared/connectionseismic.go
   - internal/sdk/pkg/models/shared/connectionservicenow.go
   - internal/sdk/pkg/models/shared/connectionsftp.go
+  - internal/sdk/pkg/models/shared/sftpauthentication.go
   - internal/sdk/pkg/models/shared/connectionsharepoint.go
   - internal/sdk/pkg/models/shared/connectionshopify.go
   - internal/sdk/pkg/models/shared/connectionskyward.go
@@ -1164,6 +1175,10 @@ generatedFiles:
   - internal/provider/type_database_shard.go
   - internal/provider/type_replica_set.go
   - internal/provider/type_mysql_shard.go
+  - internal/provider/type_sftp_custom_private_key.go
+  - internal/provider/type_sftp_key_generated_by_etleap.go
+  - internal/provider/type_sftp_authentication_password.go
+  - internal/provider/type_sftp_authentication.go
   - internal/provider/type_snowflake_authentication_key_pair.go
   - internal/provider/type_snowflake_authentication_password.go
   - internal/provider/type_snowflake_authentication_types.go
@@ -1353,6 +1368,9 @@ generatedFiles:
   - internal/provider/type_source_types.go
   - internal/provider/type_database_shard_output.go
   - internal/provider/type_mysql_shard_output.go
+  - internal/provider/type_sftp_authentication_custom_key_output.go
+  - internal/provider/type_sftp_authentication_password_output.go
+  - internal/provider/type_sftp_authentication_output.go
   - internal/provider/type_snowflake_authentication_key_pair_output.go
   - internal/provider/type_snowflake_authentication_password_output.go
   - internal/provider/type_snowflake_authentication_types_output.go

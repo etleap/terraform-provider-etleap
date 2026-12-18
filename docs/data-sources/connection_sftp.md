@@ -24,6 +24,7 @@ data "etleap_connection_sftp" "my_connectionsftp" {
 ### Read-Only
 
 - `active` (Boolean) Whether this connection has been marked as active.
+- `authentication` (Attributes) How Etleap authenticates with the SFTP server. On update, omit it to keep the current method and secrets. (see [below for nested schema](#nestedatt--authentication))
 - `base_directory` (String) The start directory for the user. Etleap will read any file or folders under this directory.
 - `create_date` (String) The date and time when then the connection was created.
 - `default_update_schedule` (Attributes List) When an update schedule is not defined for a connection, the default schedule is used. The default defined individually per `pipelineMode` and may be subject to change. (see [below for nested schema](#nestedatt--default_update_schedule))
@@ -36,6 +37,40 @@ data "etleap_connection_sftp" "my_connectionsftp" {
 - `update_schedule` (Attributes) The update schedule defined at the connection level is used as the default for all pipelines ingesting from this source connection, unless overriden for a pipeline. If undefined, the `defaultUpdateSchedule` is used instead. (see [below for nested schema](#nestedatt--update_schedule))
 - `use_public_key_authentication` (Boolean) Set to `true` if this connection is using Public Key Authentication instead of password authentication.
 - `username` (String)
+
+<a id="nestedatt--authentication"></a>
+### Nested Schema for `authentication`
+
+Read-Only:
+
+- `custom_key` (Attributes) Etleap uses your own private key from your SFTP provider. (see [below for nested schema](#nestedatt--authentication--custom_key))
+- `etleap_key` (Attributes) Etleap uses a key pair that Etleap creates. Add the Etleap public key of the user that sets up the connection to the SFTP user's `authorized_keys` file. (see [below for nested schema](#nestedatt--authentication--etleap_key))
+- `password` (Attributes) Etleap uses the password of your SFTP user. (see [below for nested schema](#nestedatt--authentication--password))
+
+<a id="nestedatt--authentication--custom_key"></a>
+### Nested Schema for `authentication.custom_key`
+
+Read-Only:
+
+- `type` (String) must be one of ["CUSTOM_KEY"]
+
+
+<a id="nestedatt--authentication--etleap_key"></a>
+### Nested Schema for `authentication.etleap_key`
+
+Read-Only:
+
+- `type` (String) must be one of ["ETLEAP_KEY"]
+
+
+<a id="nestedatt--authentication--password"></a>
+### Nested Schema for `authentication.password`
+
+Read-Only:
+
+- `type` (String) must be one of ["PASSWORD"]
+
+
 
 <a id="nestedatt--default_update_schedule"></a>
 ### Nested Schema for `default_update_schedule`

@@ -97,7 +97,7 @@ Read-Only:
 - `automatic_schema_changes` (Boolean) Whether schema changes detected during transformation should be handled automatically or not. Defaults to `true`.
 - `connection_id` (String) The universally unique identifier of the destination connection.
 - `primary_key` (List of String) The destination column names that constitute the primary key. <br> If the pipline has a sharded source include a column that specifies the shard identifier.
-- `schema` (String) The schema in the destination that the tables will be created in. If this is not specified or set to `null` then the schema specified on the connection is used.
+- `schema` (String) The Glue database in the destination that the tables will be created in.
 - `table` (String)
 - `type` (String) must be one of ["ICEBERG"]
 - `wait_for_quality_check` (Boolean) If set to `true`, a `Transformation Complete` event is published once a transformation completes, and the pipeline waits for a `Quality Check Complete` event before loading to the destination. Defaults to `false`.

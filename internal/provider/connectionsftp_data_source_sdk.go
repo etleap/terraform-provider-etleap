@@ -10,6 +10,35 @@ import (
 
 func (r *ConnectionSFTPDataSourceModel) RefreshFromSharedConnectionSftp(resp *shared.ConnectionSftp) {
 	r.Active = types.BoolValue(resp.Active)
+	if resp.Authentication == nil {
+		r.Authentication = nil
+	} else {
+		r.Authentication = &SftpAuthenticationOutput{}
+		if resp.Authentication.SftpAuthenticationCustomKeyOutput != nil {
+			r.Authentication.CustomKey = &SftpAuthenticationCustomKeyOutput{}
+			if resp.Authentication.SftpAuthenticationCustomKeyOutput.Type != nil {
+				r.Authentication.CustomKey.Type = types.StringValue(string(*resp.Authentication.SftpAuthenticationCustomKeyOutput.Type))
+			} else {
+				r.Authentication.CustomKey.Type = types.StringNull()
+			}
+		}
+		if resp.Authentication.SftpAuthenticationEtleapKey != nil {
+			r.Authentication.EtleapKey = &SFTPKeyGeneratedByEtleap{}
+			if resp.Authentication.SftpAuthenticationEtleapKey.Type != nil {
+				r.Authentication.EtleapKey.Type = types.StringValue(string(*resp.Authentication.SftpAuthenticationEtleapKey.Type))
+			} else {
+				r.Authentication.EtleapKey.Type = types.StringNull()
+			}
+		}
+		if resp.Authentication.SftpAuthenticationPasswordOutput != nil {
+			r.Authentication.Password = &SftpAuthenticationPasswordOutput{}
+			if resp.Authentication.SftpAuthenticationPasswordOutput.Type != nil {
+				r.Authentication.Password.Type = types.StringValue(string(*resp.Authentication.SftpAuthenticationPasswordOutput.Type))
+			} else {
+				r.Authentication.Password.Type = types.StringNull()
+			}
+		}
+	}
 	r.BaseDirectory = types.StringValue(resp.BaseDirectory)
 	r.CreateDate = types.StringValue(resp.CreateDate.Format(time.RFC3339Nano))
 	if len(r.DefaultUpdateSchedule) > len(resp.DefaultUpdateSchedule) {
